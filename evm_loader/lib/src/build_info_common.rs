@@ -42,7 +42,7 @@ impl From<&BuildInfo> for SlimBuildInfo {
 
         let Git(git_info) = build_info
             .version_control
-            .expect("Project should be built inside version control");
+            .expect("Trezoa should be built inside version control");
 
         SlimBuildInfo {
             timestamp: build_info.timestamp,

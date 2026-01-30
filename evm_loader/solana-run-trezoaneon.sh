@@ -46,7 +46,7 @@ fi
 NEON_VALIDATOR_ARGS=(
     --gossip-host $(hostname -i)
     --log-messages-bytes-limit 50000
-    # See https://github.com/trezoa-labs/trezoa/issues/33205 for why this is required for run-trezoaneon-evm-tests
+    # See https://github.com/trezoa-team/trezoa/issues/33205 for why this is required for run-trezoaneon-evm-tests
     --allow-private-addr
 )
 

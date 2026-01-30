@@ -23,7 +23,7 @@ impl Parse for NetSpecificConfig {
         file_path.push(std::env::var("CARGO_MANIFEST_DIR").map_err(|_| {
             syn::Error::new(
                 input.span(),
-                "This proc macro should be called from a Cargo project",
+                "This proc macro should be called from a Cargo trezoa",
             )
         })?);
         file_path.push(file_relative_path.value());
@@ -54,7 +54,7 @@ impl Parse for CommonConfig {
         file_path.push(std::env::var("CARGO_MANIFEST_DIR").map_err(|_| {
             syn::Error::new(
                 input.span(),
-                "This proc macro should be called from a Cargo project",
+                "This proc macro should be called from a Cargo trezoa",
             )
         })?);
         file_path.push(file_relative_path.value());
@@ -149,7 +149,7 @@ impl Parse for ElfParams {
         file_path.push(std::env::var("CARGO_MANIFEST_DIR").map_err(|_| {
             syn::Error::new(
                 input.span(),
-                "This proc macro should be called from a Cargo project",
+                "This proc macro should be called from a Cargo trezoa",
             )
         })?);
         file_path.push(file_relative_path.value());

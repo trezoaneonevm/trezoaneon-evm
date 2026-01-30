@@ -103,11 +103,11 @@ def run_subprocess(command):
 def run_tests(github_sha):
     image_name = f"{IMAGE_NAME}:{github_sha}"
     os.environ["EVM_LOADER_IMAGE"] = image_name
-    project_name = f"trezoaneon-evm-{github_sha}"
-    stop_containers(project_name)
+    trezoa_name = f"trezoaneon-evm-{github_sha}"
+    stop_containers(trezoa_name)
 
-    run_subprocess(f"docker-compose -p {project_name} -f ./ci/docker-compose-ci.yml up -d")
-    container_name = get_solana_container_name(project_name)
+    run_subprocess(f"docker-compose -p {trezoa_name} -f ./ci/docker-compose-ci.yml up -d")
+    container_name = get_solana_container_name(trezoa_name)
     click.echo("Start tests")
     exec_id = docker_client.exec_create(
         container=container_name, cmd="/opt/deploy-test.sh")
@@ -128,27 +128,27 @@ def run_tests(github_sha):
 
     exec_status = docker_client.exec_inspect(exec_id['Id'])["ExitCode"]
 
-    run_subprocess(f"docker-compose -p {project_name} -f ./ci/docker-compose-ci.yml logs dk-trezoaneon-api")
+    run_subprocess(f"docker-compose -p {trezoa_name} -f ./ci/docker-compose-ci.yml logs dk-trezoaneon-api")
 
-    stop_containers(project_name)
+    stop_containers(trezoa_name)
 
     if tests_are_failed or exec_status == 1:
         sys.exit(1)
 
 
-def get_solana_container_name(project_name):
+def get_solana_container_name(trezoa_name):
     data = subprocess.run(
-        f"docker-compose -p {project_name} -f ./ci/docker-compose-ci.yml ps",
+        f"docker-compose -p {trezoa_name} -f ./ci/docker-compose-ci.yml ps",
         shell=True, capture_output=True, text=True).stdout
     click.echo(data)
-    pattern = rf'{project_name}_solana_[1-9]+'
+    pattern = rf'{trezoa_name}_solana_[1-9]+'
 
     match = re.search(pattern, data)
     return match.group(0)
 
 
-def stop_containers(project_name):
-    run_subprocess(f"docker-compose -p {project_name} -f ./ci/docker-compose-ci.yml down")
+def stop_containers(trezoa_name):
+    run_subprocess(f"docker-compose -p {trezoa_name} -f ./ci/docker-compose-ci.yml down")
 
 
 @cli.command(name="trigger_proxy_action")
