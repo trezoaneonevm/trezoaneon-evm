@@ -83,7 +83,7 @@ impl Buffer {
             }
 
             cfg_if::cfg_if! {
-                if #[cfg(target_os = "solana")] {
+                if #[cfg(target_os = "trezoa")] {
                     solana_program::syscalls::sol_memcpy_(ptr, v.as_ptr(), len as u64);
                 } else {
                     std::ptr::copy_nonoverlapping(v.as_ptr(), ptr, len);

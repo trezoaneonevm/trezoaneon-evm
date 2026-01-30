@@ -2,9 +2,9 @@ import os
 import random
 
 import pytest
-from solana.rpc.api import Client
-from solana.publickey import PublicKey
-from solana.rpc.commitment import Confirmed
+from trezoa.rpc.api import Client
+from trezoa.publickey import PublicKey
+from trezoa.rpc.commitment import Confirmed
 
 from .solana_utils import neon_cli, create_treasury_pool_address, get_neon_balance, get_transaction_count
 from .solana_utils import solana_client, wait_confirm_transaction, get_solana_balance, send_transaction
@@ -74,7 +74,7 @@ def test_emulate_call_contract_function(user_account, evm_loader, operator_keypa
 
 
 def test_neon_elf_params(evm_loader):
-    result = neon_cli().call(f"--evm_loader={evm_loader.loader_id} neon-elf-params")
+    result = neon_cli().call(f"--evm_loader={evm_loader.loader_id} trezoaneon-elf-params")
     some_fields = ['NEON_CHAIN_ID', 'NEON_TOKEN_MINT', 'NEON_REVISION']
     for field in some_fields:
         assert field in result, f"The field {field} is not in result {result}"

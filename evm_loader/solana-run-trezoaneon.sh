@@ -2,15 +2,15 @@
 
 set -e
 
-SOLANA_BIN=/opt/solana/bin
+SOLANA_BIN=/opt/trezoa/bin
 NEON_BIN=/opt
 
 EVM_LOADER_SO=evm_loader.so
-EVM_LOADER=$(${SOLANA_BIN}/solana address -k ${NEON_BIN}/evm_loader-keypair.json)
+EVM_LOADER=$(${SOLANA_BIN}/trezoa address -k ${NEON_BIN}/evm_loader-keypair.json)
 EVM_LOADER_PATH=${NEON_BIN}/${EVM_LOADER_SO}
 
 function initialize_neon() {
-    # deploy tokens needed by Neon EVM
+    # deploy tokens needed by Trezoaneon EVM
     # temporary disable load NeonEVM in genesis
     #export SKIP_EVM_DEPLOY=${DEPLOY_EVM_IN_GENESIS:-NO}
     export SKIP_EVM_DEPLOY=NO
@@ -18,19 +18,19 @@ function initialize_neon() {
     export EVM_LOADER
 
     cd ${NEON_BIN}
-    ./wait-for-solana.sh ${SOLANA_WAIT_TIMEOUT:-60}
+    ./wait-for-trezoa.sh ${SOLANA_WAIT_TIMEOUT:-60}
     ./deploy-evm.sh
 }
 
 initialize_neon &
 
-# run Solana with Neon EVM in genesis
+# run Trezoa with Trezoaneon EVM in genesis
 cd ${SOLANA_BIN}
 cp ${EVM_LOADER_PATH} .
 
-# dump metaplex program from mainnet
+# dump trezoaplex program from mainnet
 METAPLEX=metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s
-METAPLEX_SO=metaplex.so
+METAPLEX_SO=trezoaplex.so
 
 if [[ "${DEPLOY_EVM_IN_GENESIS:-YES}" == "YES" ]]; then
 # temporary disable load NeoneEVM in genesis
@@ -46,7 +46,7 @@ fi
 NEON_VALIDATOR_ARGS=(
     --gossip-host $(hostname -i)
     --log-messages-bytes-limit 50000
-    # See https://github.com/solana-labs/solana/issues/33205 for why this is required for run-neon-evm-tests
+    # See https://github.com/trezoa-labs/trezoa/issues/33205 for why this is required for run-trezoaneon-evm-tests
     --allow-private-addr
 )
 
@@ -58,4 +58,4 @@ fi
 export SOLANA_RUN_SH_GENESIS_ARGS="${NEON_BPF_ARGS[@]}"
 export SOLANA_RUN_SH_VALIDATOR_ARGS="${NEON_VALIDATOR_ARGS[@]}"
 
-./solana-run.sh
+./trezoa-run.sh

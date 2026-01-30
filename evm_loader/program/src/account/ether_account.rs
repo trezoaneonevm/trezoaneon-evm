@@ -18,11 +18,11 @@ use super::{Operator, ACCOUNT_SEED_VERSION};
 pub struct Data {
     /// Ethereum address
     pub address: Address,
-    /// Solana account nonce
+    /// Trezoa account nonce
     pub bump_seed: u8,
     /// Ethereum account nonce
     pub trx_count: u64,
-    /// Neon token balance
+    /// Trezoaneon token balance
     pub balance: U256,
     /// Account generation, increment on suicide
     pub generation: u32,

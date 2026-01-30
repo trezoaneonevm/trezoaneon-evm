@@ -48,7 +48,7 @@ impl Gasometer {
     }
 
     pub fn record_iterative_overhead(&mut self) {
-        // High chance of last iteration to fail with solana error
+        // High chance of last iteration to fail with trezoa error
         // Consume gas for it in the first iteration
         self.gas = self
             .gas

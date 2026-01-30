@@ -2,11 +2,11 @@ from hashlib import sha256
 from random import randrange
 
 import pytest
-import solana
-from solana.publickey import PublicKey
-from solana.rpc.commitment import Confirmed
-from solana.rpc.types import TxOpts
-from solana.transaction import Transaction
+import trezoa
+from trezoa.publickey import PublicKey
+from trezoa.rpc.commitment import Confirmed
+from trezoa.rpc.types import TxOpts
+from trezoa.transaction import Transaction
 
 from . import solana_utils
 from .solana_utils import solana_client, write_transaction_to_holder_account, \
@@ -47,7 +47,7 @@ def test_create_the_same_holder_account_by_another_user(operator_keypair, sessio
         solana_utils.create_holder_account(storage, session_user.solana_account.public_key, bytes(seed, 'utf8'))
     )
 
-    with pytest.raises(solana.rpc.core.RPCException, match="Holder doesn't match seeds"):
+    with pytest.raises(trezoa.rpc.core.RPCException, match="Holder doesn't match seeds"):
         solana_utils.send_transaction(solana_client, trx, session_user.solana_account)
 
 
@@ -75,7 +75,7 @@ def test_write_tx_to_holder_by_no_owner(operator_keypair, session_user, second_s
 
     signed_tx = make_eth_transaction(second_session_user.eth_address, None, session_user.solana_account,
                                      session_user.solana_account_address, 10)
-    with pytest.raises(solana.rpc.core.RPCException, match="invalid owner"):
+    with pytest.raises(trezoa.rpc.core.RPCException, match="invalid owner"):
         write_transaction_to_holder_account(signed_tx, holder_acc, session_user.solana_account)
 
 
@@ -101,7 +101,7 @@ def test_success_refund_after_holder_deliting(operator_keypair):
 
 def test_delete_holder_by_no_owner(operator_keypair, user_account):
     holder_acc = create_holder(operator_keypair)
-    with pytest.raises(solana.rpc.core.RPCException, match="invalid owner"):
+    with pytest.raises(trezoa.rpc.core.RPCException, match="invalid owner"):
         delete_holder(holder_acc, user_account.solana_account, user_account.solana_account)
 
 
@@ -119,7 +119,7 @@ def test_write_to_not_finalized_holder(rw_lock_contract, user_account, evm_loade
 
     signed_tx2 = make_contract_call_trx(user_account, rw_lock_contract, "unchange_storage(uint8,uint8)", [1, 1])
 
-    with pytest.raises(solana.rpc.core.RPCException, match="invalid tag"):
+    with pytest.raises(trezoa.rpc.core.RPCException, match="invalid tag"):
         write_transaction_to_holder_account(signed_tx2, new_holder_acc, operator_keypair)
 
 
@@ -143,7 +143,7 @@ def test_holder_write_overflow(operator_keypair, treasury_pool, evm_loader,
                                sender_with_tokens, session_user, holder_acc, overflow_offset):
     trx = Transaction()
     trx.add(make_WriteHolder(operator_keypair.public_key, holder_acc, b"\x00" * 32, overflow_offset, b"\x00" * 1))
-    with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.HOLDER_OVERFLOW):
+    with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.HOLDER_OVERFLOW):
         solana_client.send_transaction(
             trx,
             operator_keypair,

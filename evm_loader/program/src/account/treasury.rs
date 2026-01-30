@@ -60,13 +60,13 @@ impl<'a> MainTreasury<'a> {
             return Err!(ProgramError::InvalidArgument; "Account {} - invalid main treasure account", info.key);
         }
 
-        if *info.owner != spl_token::id() {
+        if *info.owner != tpl_token::id() {
             return Err!(ProgramError::InvalidArgument; "Account {} - invalid owner", info.key);
         }
 
-        let account = spl_token::state::Account::unpack(&info.data.borrow())?;
-        if account.mint != spl_token::native_mint::id() {
-            return Err!(ProgramError::InvalidArgument; "Account {} - not wrapped SOL spl_token account", info.key);
+        let account = tpl_token::state::Account::unpack(&info.data.borrow())?;
+        if account.mint != tpl_token::native_mint::id() {
+            return Err!(ProgramError::InvalidArgument; "Account {} - not wrapped TRZ tpl_token account", info.key);
         }
 
         Ok(Self { info, bump_seed })

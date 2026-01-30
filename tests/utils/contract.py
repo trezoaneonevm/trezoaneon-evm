@@ -5,7 +5,7 @@ import eth_abi
 import pytest
 from eth_account.datastructures import SignedTransaction
 from eth_utils import abi
-from solana.keypair import Keypair
+from trezoa.keypair import Keypair
 
 from .types import Caller, TreasuryPool
 from ..solana_utils import solana_client, \

@@ -4,15 +4,15 @@ FROM solanalabs/rust:1.69.0 AS builder
 RUN cargo install rustfilt
 WORKDIR /opt
 ARG SOLANA_BPF_VERSION
-RUN sh -c "$(curl -sSfL https://release.solana.com/"${SOLANA_BPF_VERSION}"/install)" && \
-    /root/.local/share/solana/install/active_release/bin/sdk/sbf/scripts/install.sh
-ENV PATH=/root/.local/share/solana/install/active_release/bin:/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+RUN sh -c "$(curl -sSfL https://release.trezoa.com/"${SOLANA_BPF_VERSION}"/install)" && \
+    /root/.local/share/trezoa/install/active_release/bin/sdk/sbf/scripts/install.sh
+ENV PATH=/root/.local/share/trezoa/install/active_release/bin:/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 
 # Build evm_loader
 FROM builder AS evm-loader-builder
-COPY . /opt/neon-evm/
-WORKDIR /opt/neon-evm/evm_loader
+COPY . /opt/trezoaneon-evm/
+WORKDIR /opt/trezoaneon-evm/evm_loader
 ARG REVISION
 ENV NEON_REVISION=${REVISION}
 RUN cargo fmt --check && \
@@ -32,18 +32,18 @@ FROM ubuntu:20.04 AS contracts
 RUN apt-get update && \
     DEBIAN_FRONTEND=nontineractive apt-get -y install xxd && \
     rm -rf /var/lib/apt/lists/* /var/lib/apt/cache/*
-COPY tests/contracts/*.sol /opt/
+COPY tests/contracts/*.trz /opt/
 COPY tests/eof-contracts/*.binary /opt/eof-contracts/
-COPY solidity/*.sol /opt/
+COPY solidity/*.trz /opt/
 #COPY evm_loader/tests/test_solidity_precompiles.json /opt/
 COPY --from=solc /usr/bin/solc /usr/bin/solc
 WORKDIR /opt/
-RUN solc --optimize --optimize-runs 200 --output-dir . --bin *.sol && \
+RUN solc --optimize --optimize-runs 200 --output-dir . --bin *.trz && \
     for file in $(ls *.bin); do xxd -r -p $file >${file}ary; done && \
     ls -l
 
-# Define solana-image that contains utility
-FROM ${SOLANA_IMAGE} AS solana
+# Define trezoa-image that contains utility
+FROM ${SOLANA_IMAGE} AS trezoa
 
 # Build target image
 FROM ubuntu:20.04 AS base
@@ -58,31 +58,31 @@ RUN pip3 install -r /tmp/requirements.txt
 #COPY /evm_loader/solidity/ /opt/contracts/contracts/
 WORKDIR /opt
 
-COPY --from=solana \
-     /usr/bin/solana \
-     /usr/bin/solana-validator \
-     /usr/bin/solana-keygen \
-     /usr/bin/solana-faucet \
-     /usr/bin/solana-genesis \
-     /usr/bin/solana-run.sh \
-     /usr/bin/fetch-spl.sh \
-     /usr/bin/spl* \
-     /opt/solana/bin/
+COPY --from=trezoa \
+     /usr/bin/trezoa \
+     /usr/bin/trezoa-validator \
+     /usr/bin/trezoa-keygen \
+     /usr/bin/trezoa-faucet \
+     /usr/bin/trezoa-genesis \
+     /usr/bin/trezoa-run.sh \
+     /usr/bin/fetch-tpl.sh \
+     /usr/bin/tpl* \
+     /opt/trezoa/bin/
 
-RUN /opt/solana/bin/solana program dump metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s /opt/solana/bin/metaplex.so --url mainnet-beta
+RUN /opt/trezoa/bin/trezoa program dump metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s /opt/trezoa/bin/trezoaplex.so --url mainnet-beta
 
-COPY evm_loader/solana-run-neon.sh \
-     /opt/solana/bin/
+COPY evm_loader/trezoa-run-trezoaneon.sh \
+     /opt/trezoa/bin/
 
-COPY --from=evm-loader-builder /opt/neon-evm/evm_loader/target/deploy/evm_loader*.so /opt/
-COPY --from=evm-loader-builder /opt/neon-evm/evm_loader/target/deploy/evm_loader-dump.txt /opt/
-COPY --from=evm-loader-builder /opt/neon-evm/evm_loader/target/release/neon-cli /opt/
-COPY --from=evm-loader-builder /opt/neon-evm/evm_loader/target/release/neon-api /opt/
-COPY --from=solana /usr/bin/spl-token /opt/spl-token
+COPY --from=evm-loader-builder /opt/trezoaneon-evm/evm_loader/target/deploy/evm_loader*.so /opt/
+COPY --from=evm-loader-builder /opt/trezoaneon-evm/evm_loader/target/deploy/evm_loader-dump.txt /opt/
+COPY --from=evm-loader-builder /opt/trezoaneon-evm/evm_loader/target/release/trezoaneon-cli /opt/
+COPY --from=evm-loader-builder /opt/trezoaneon-evm/evm_loader/target/release/trezoaneon-api /opt/
+COPY --from=trezoa /usr/bin/tpl-token /opt/tpl-token
 COPY --from=contracts /opt/ /opt/solidity/
 COPY --from=contracts /usr/bin/solc /usr/bin/solc
-COPY ci/wait-for-solana.sh \
-    ci/wait-for-neon.sh \
+COPY ci/wait-for-trezoa.sh \
+    ci/wait-for-trezoaneon.sh \
     ci/deploy-evm.sh \
     ci/deploy-test.sh \
     ci/create-test-accounts.sh \
@@ -91,9 +91,9 @@ COPY ci/wait-for-solana.sh \
 
 COPY ci/operator-keypairs/ /opt/operator-keypairs
 COPY tests /opt/tests
-COPY ci/operator-keypairs/id.json /root/.config/solana/id.json
-COPY ci/operator-keypairs/id2.json /root/.config/solana/id2.json
+COPY ci/operator-keypairs/id.json /root/.config/trezoa/id.json
+COPY ci/operator-keypairs/id2.json /root/.config/trezoa/id2.json
 COPY ci/keys/ /opt/keys
 
 #ENV CONTRACTS_DIR=/opt/solidity/
-ENV PATH=/opt/solana/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt
+ENV PATH=/opt/trezoa/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt

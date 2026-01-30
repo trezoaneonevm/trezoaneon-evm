@@ -4,7 +4,7 @@ pub fn parse<'a>() -> ArgMatches<'a> {
     App::new(crate_name!())
         .about(crate_description!())
         .version(concat!(
-            "Neon-API/v",
+            "Trezoaneon-API/v",
             env!("CARGO_PKG_VERSION"),
             "-",
             env!("NEON_REVISION")

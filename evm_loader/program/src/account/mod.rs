@@ -160,7 +160,7 @@ where
     pub unsafe fn suicide(mut self, operator: &Operator<'a>) {
         let info = self.info;
 
-        self.dirty = false; // Do not save data into solana account
+        self.dirty = false; // Do not save data into trezoa account
         core::mem::drop(self); // Release borrowed account data
 
         crate::account::delete(info, operator);
@@ -179,7 +179,7 @@ where
             return Err(Error::AccountNotWritable(*info.key));
         }
 
-        self.dirty = false; // Do not save data into solana account
+        self.dirty = false; // Do not save data into trezoa account
         core::mem::drop(self); // Release borrowed account data
 
         let mut parts = split_account_data(info, U::SIZE)?;
@@ -227,7 +227,7 @@ where
             return;
         }
 
-        debug_print!("Save into solana account {:?}", self.data);
+        debug_print!("Save into trezoa account {:?}", self.data);
         assert!(self.info.is_writable);
 
         let mut parts =

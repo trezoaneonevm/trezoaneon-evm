@@ -2,7 +2,7 @@
 name = "evm-loader-macro"
 version = "1.0.0"
 edition = "2021"
-description = "Neon EVM loader"
+description = "Trezoaneon EVM loader"
 authors = ["NeonLabs Maintainers <maintainers@neonlabs.org>"]
 
 [lib]

@@ -4,7 +4,7 @@ use crate::types::Address;
 use ethnum::U256;
 use maybe_async::maybe_async;
 use solana_program::account_info::AccountInfo;
-#[cfg(target_os = "solana")]
+#[cfg(target_os = "trezoa")]
 use {
     crate::account::EthereumStorage, solana_program::clock::Clock, std::cell::RefCell,
     std::collections::HashSet,
@@ -15,11 +15,11 @@ use solana_program::slot_history::Slot;
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
-#[cfg(target_os = "solana")]
+#[cfg(target_os = "trezoa")]
 mod apply;
-#[cfg(target_os = "solana")]
+#[cfg(target_os = "trezoa")]
 mod backend;
-#[cfg(target_os = "solana")]
+#[cfg(target_os = "trezoa")]
 mod base;
 
 #[derive(Debug)]
@@ -37,7 +37,7 @@ pub enum AccountsReadiness {
     NeedMoreReallocations,
 }
 
-#[cfg(target_os = "solana")]
+#[cfg(target_os = "trezoa")]
 pub struct ProgramAccountStorage<'a> {
     program_id: &'a Pubkey,
     operator: &'a Pubkey,
@@ -56,7 +56,7 @@ pub struct ProgramAccountStorage<'a> {
 /// Trait to access account info
 #[maybe_async(?Send)]
 pub trait AccountStorage {
-    /// Get `NEON` token mint
+    /// Get `TREZOANEON` token mint
     fn neon_token_mint(&self) -> &Pubkey;
 
     /// Get `NeonEVM` program id
@@ -93,20 +93,20 @@ pub trait AccountStorage {
     /// Get data from storage
     async fn storage(&self, address: &Address, index: &U256) -> [u8; 32];
 
-    /// Clone existing solana account
+    /// Clone existing trezoa account
     async fn clone_solana_account(&self, address: &Pubkey) -> OwnedAccountInfo;
 
-    /// Map existing solana account
+    /// Map existing trezoa account
     async fn map_solana_account<F, R>(&self, address: &Pubkey, action: F) -> R
     where
         F: FnOnce(&AccountInfo) -> R;
 
-    /// Resolve account solana address and bump seed
+    /// Resolve account trezoa address and bump seed
     fn solana_address(&self, address: &Address) -> (Pubkey, u8) {
         address.find_solana_address(self.program_id())
     }
 
-    /// Solana account data len
+    /// Trezoa account data len
     async fn solana_account_space(&self, address: &Address) -> Option<usize>;
 
     async fn calc_accounts_operations(&self, actions: &[Action]) -> AccountsOperations {

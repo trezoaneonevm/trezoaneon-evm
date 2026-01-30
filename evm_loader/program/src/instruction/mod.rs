@@ -6,16 +6,16 @@ use solana_program::program_error::ProgramError;
 /// `EvmInstruction` serialized in instruction data
 #[derive(Debug, PartialEq, Eq, Clone)]
 pub enum EvmInstruction {
-    /// Deposits NEON tokens to an Ether account (V3).
-    /// Requires previously executed SPL-Token.Approve which
-    /// delegates the deposit amount to the NEON destination account.
+    /// Deposits TREZOANEON tokens to an Ether account (V3).
+    /// Requires previously executed TPL-Token.Approve which
+    /// delegates the deposit amount to the TREZOANEON destination account.
     ///
     /// Accounts expected by this instruction:
     ///
-    ///   0. `[writable]` NEON token source account.
-    ///   1. `[writable]` NEON token pool (destination) account.
+    ///   0. `[writable]` TREZOANEON token source account.
+    ///   1. `[writable]` TREZOANEON token pool (destination) account.
     ///   2. `[writable]` Ether account to store balance of NEONs.
-    ///   3. `[]` SPL Token program id.
+    ///   3. `[]` TPL Token program id.
     ///   4. `[writeable,signer]` Funding account (must be a system account).
     ///   5. `[]` System program.
     DepositV03,
@@ -64,7 +64,7 @@ pub enum EvmInstruction {
     ///   0. `[WRITE]` Main treasury balance: PDA["treasury_pool"]
     ///   1. `[]` Program data (to get program upgrade-authority)
     ///   2. `[SIGNER]` Owner for account (upgrade program authority)
-    ///   3. `[]` SPL token program id
+    ///   3. `[]` TPL token program id
     ///   4. `[]` System program
     ///   5. `[]` wSOL mint
     ///   6. `[WRITE,SIGNER]` Payer

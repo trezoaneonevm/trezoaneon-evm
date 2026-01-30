@@ -4,13 +4,13 @@ set +v
 
 echo "Deploy test..."
 
-export EVM_LOADER=$(solana address -k evm_loader-keypair.json)
+export EVM_LOADER=$(trezoa address -k evm_loader-keypair.json)
 echo EVM_LOADER=${EVM_LOADER}
 
 echo "Wait for NeonEVM"
-wait-for-neon.sh 240
+wait-for-trezoaneon.sh 240
 
-ELF_PARAMS=$(neon-cli --evm_loader "$EVM_LOADER" neon-elf-params evm_loader.so)
+ELF_PARAMS=$(trezoaneon-cli --evm_loader "$EVM_LOADER" trezoaneon-elf-params evm_loader.so)
 echo ${ELF_PARAMS}
 export $(python3 -c "
 import sys, json

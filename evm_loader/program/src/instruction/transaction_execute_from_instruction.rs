@@ -7,7 +7,7 @@ use crate::types::Transaction;
 use arrayref::array_ref;
 use solana_program::{account_info::AccountInfo, pubkey::Pubkey};
 
-/// Execute Ethereum transaction in a single Solana transaction
+/// Execute Ethereum transaction in a single Trezoa transaction
 pub fn process<'a>(
     program_id: &'a Pubkey,
     accounts: &'a [AccountInfo<'a>],
@@ -23,7 +23,7 @@ pub fn process<'a>(
         treasury: Treasury::from_account(program_id, treasury_index, &accounts[1])?,
         operator_ether_account: EthereumAccount::from_account(program_id, &accounts[2])?,
         system_program: program::System::from_account(&accounts[3])?,
-        neon_program: program::Neon::from_account(program_id, &accounts[4])?,
+        neon_program: program::Trezoaneon::from_account(program_id, &accounts[4])?,
         remaining_accounts: &accounts[5..],
         all_accounts: accounts,
     };

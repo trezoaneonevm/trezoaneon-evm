@@ -1,6 +1,6 @@
 import base64
 
-from solana.rpc.commitment import Confirmed
+from trezoa.rpc.commitment import Confirmed
 
 from ..solana_utils import solana_client
 

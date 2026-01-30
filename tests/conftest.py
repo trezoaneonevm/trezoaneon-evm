@@ -5,10 +5,10 @@ import pathlib
 import eth_abi
 import pytest
 
-from solana.keypair import Keypair
+from trezoa.keypair import Keypair
 from eth_keys import keys as eth_keys
-from solana.publickey import PublicKey
-from solana.rpc.commitment import Confirmed
+from trezoa.publickey import PublicKey
+from trezoa.rpc.commitment import Confirmed
 
 from .solana_utils import EvmLoader, create_treasury_pool_address, make_new_user, \
     deposit_neon, solana_client, spl_cli, wait_confirm_transaction, get_solana_balance
@@ -21,7 +21,7 @@ from .utils.neon_api_client import NeonApiClient
 
 def pytest_addoption(parser):
     parser.addoption(
-        "--neon-api-uri", action="store", default="http://neon_api:8085/api",
+        "--trezoaneon-api-uri", action="store", default="http://neon_api:8085/api",
         help=""
     )
 
@@ -65,7 +65,7 @@ def prepare_operator(key_file):
 @pytest.fixture(scope="session")
 def operator_keypair(worker_id) -> Keypair:
     """
-    Initialized solana keypair with balance. Get private keys from ci/operator-keypairs
+    Initialized trezoa keypair with balance. Get private keys from ci/operator-keypairs
     """
     key_path = pathlib.Path(__file__).parent.parent / "operator-keypairs"
     if worker_id in ("master", "gw1"):
@@ -79,7 +79,7 @@ def operator_keypair(worker_id) -> Keypair:
 @pytest.fixture(scope="session")
 def second_operator_keypair(worker_id) -> Keypair:
     """
-    Initialized solana keypair with balance. Get private key from cli or ./ci/operator-keypairs
+    Initialized trezoa keypair with balance. Get private key from cli or ./ci/operator-keypairs
     """
     key_path = pathlib.Path(__file__).parent.parent / "operator-keypairs"
     if worker_id in ("master", "gw1"):
@@ -191,5 +191,5 @@ def calculator_caller_contract(evm_loader: EvmLoader, operator_keypair: Keypair,
 
 @pytest.fixture(scope="session")
 def neon_api_client(request):
-    client = NeonApiClient(url=request.config.getoption("--neon-api-uri"))
+    client = NeonApiClient(url=request.config.getoption("--trezoaneon-api-uri"))
     return client

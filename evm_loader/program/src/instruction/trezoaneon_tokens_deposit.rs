@@ -72,7 +72,7 @@ fn validate(
     if accounts.source.mint != crate::config::token_mint::id() {
         return Err!(
             ProgramError::InvalidArgument;
-            "Account {} - expected Neon Token account",
+            "Account {} - expected Trezoaneon Token account",
             accounts.source.info.key
         );
     }
@@ -84,7 +84,7 @@ fn validate(
     if accounts.pool.info.key != &expected_pool_address {
         return Err!(
             ProgramError::InvalidArgument;
-            "Account {} - expected Neon Token Pool {}",
+            "Account {} - expected Trezoaneon Token Pool {}",
             accounts.pool.info.key,
             expected_pool_address
         );
@@ -93,7 +93,7 @@ fn validate(
     if accounts.pool.mint != crate::config::token_mint::id() {
         return Err!(
             ProgramError::InvalidArgument;
-            "Account {} - expected Neon Token account",
+            "Account {} - expected Trezoaneon Token account",
             accounts.pool.info.key
         );
     }
@@ -133,7 +133,7 @@ fn execute(
         &[ethereum_bump_seed],
     ]];
 
-    let instruction = spl_token::instruction::transfer(
+    let instruction = tpl_token::instruction::transfer(
         accounts.token_program.key,
         accounts.source.info.key,
         accounts.pool.info.key,

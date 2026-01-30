@@ -30,7 +30,7 @@ use {
         system_instruction, system_program,
     },
     spl_associated_token_account::get_associated_token_address,
-    spl_token::{self, native_mint},
+    tpl_token::{self, native_mint},
     std::collections::HashMap,
     std::path::Path,
     thiserror::Error,
@@ -70,7 +70,7 @@ pub enum EnvironmentError {
     #[error("Invalid parameter '{0:?}' in ELF file")]
     InvalidProgramParameter(String),
 
-    #[error("Invalid spl-token account {0:?}")]
+    #[error("Invalid tpl-token account {0:?}")]
     InvalidSplTokenAccount(Pubkey),
 
     #[error("Missing private key for {0:?}")]
@@ -143,7 +143,7 @@ pub async fn execute(
         if force {
             warn!("NeonEVM revision doesn't match CLI revision. This check has been disabled with `--force` flag");
         } else {
-            error!("NeonEVM revision doesn't match CLI revision. Use appropriate neon-cli version or add `--force` flag");
+            error!("NeonEVM revision doesn't match CLI revision. Use appropriate trezoaneon-cli version or add `--force` flag");
             return Err(EnvironmentError::RevisionMismatch(
                 neon_revision,
                 env!("NEON_REVISION").to_string(),
@@ -152,14 +152,14 @@ pub async fn execute(
         }
     }
 
-    //====================== Create NEON-token mint ===================================================================
+    //====================== Create TREZOANEON-token mint ===================================================================
     let executor_clone = executor.clone();
     let second_signer = context.signer()?;
     let create_token = move |mint: Pubkey, decimals: u8| async move {
         let mint_signer = keys
             .get(&mint)
             .ok_or(EnvironmentError::MissingPrivateKey(mint))?;
-        let data_len = spl_token::state::Mint::LEN;
+        let data_len = tpl_token::state::Mint::LEN;
         let lamports = context
             .rpc_client
             .get_minimum_balance_for_rent_exemption(data_len)
@@ -170,10 +170,10 @@ pub async fn execute(
                 &mint,
                 lamports,
                 data_len as u64,
-                &spl_token::id(),
+                &tpl_token::id(),
             ),
-            spl_token::instruction::initialize_mint2(
-                &spl_token::id(),
+            tpl_token::instruction::initialize_mint2(
+                &tpl_token::id(),
                 &mint,
                 &second_signer.pubkey(),
                 None,
@@ -190,9 +190,9 @@ pub async fn execute(
     let neon_token_mint_decimals = program_parameters.get::<u8>("NEON_TOKEN_MINT_DECIMALS")?;
     executor
         .check_and_create_object(
-            "NEON-token mint",
+            "TREZOANEON-token mint",
             executor
-                .get_account_data_pack::<spl_token::state::Mint>(&spl_token::id(), &neon_token_mint)
+                .get_account_data_pack::<tpl_token::state::Mint>(&tpl_token::id(), &neon_token_mint)
                 .await,
             |mint| async move {
                 if mint.decimals != neon_token_mint_decimals {
@@ -207,15 +207,15 @@ pub async fn execute(
 
     executor.checkpoint(config.commitment).await?;
 
-    //====================== Create 'Deposit' NEON-token balance ======================================================
+    //====================== Create 'Deposit' TREZOANEON-token balance ======================================================
     let (deposit_authority, _) = Pubkey::find_program_address(&[b"Deposit"], &config.evm_loader);
     let deposit_address = get_associated_token_address(&deposit_authority, &neon_token_mint);
     executor
         .check_and_create_object(
-            "NEON Deposit balance",
+            "TREZOANEON Deposit balance",
             executor
-                .get_account_data_pack::<spl_token::state::Account>(
-                    &spl_token::id(),
+                .get_account_data_pack::<tpl_token::state::Account>(
+                    &tpl_token::id(),
                     &deposit_address,
                 )
                 .await,
@@ -233,7 +233,7 @@ pub async fn execute(
                             &executor.fee_payer.pubkey(),
                             &deposit_authority,
                             &neon_token_mint,
-                            &spl_token::id(),
+                            &tpl_token::id(),
                         ),
                     ])
                     .await?;
@@ -270,7 +270,7 @@ pub async fn execute(
                                 AccountMeta::new(main_balance_address, false),
                                 AccountMeta::new_readonly(program_data_address, false),
                                 AccountMeta::new_readonly(signer.pubkey(), true),
-                                AccountMeta::new_readonly(spl_token::id(), false),
+                                AccountMeta::new_readonly(tpl_token::id(), false),
                                 AccountMeta::new_readonly(system_program::id(), false),
                                 AccountMeta::new_readonly(native_mint::id(), false),
                                 AccountMeta::new(executor.fee_payer.pubkey(), true),

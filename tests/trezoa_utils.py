@@ -8,25 +8,25 @@ from hashlib import sha256
 from typing import NamedTuple, Tuple, Union
 
 import rlp
-import spl.token.instructions
+import tpl.token.instructions
 from base58 import b58encode
 from eth_account.datastructures import SignedTransaction
 from eth_keys import keys as eth_keys
 from eth_utils import abi
 from hexbytes import HexBytes
 from sha3 import keccak_256
-import solana.system_program as sp
+import trezoa.system_program as sp
 
-from solana.keypair import Keypair
-from solana.publickey import PublicKey
-from solana.rpc.api import Client
-from solana.rpc.commitment import Confirmed
-from solana.rpc.types import TxOpts
-from solana.transaction import AccountMeta, TransactionInstruction, Transaction
+from trezoa.keypair import Keypair
+from trezoa.publickey import PublicKey
+from trezoa.rpc.api import Client
+from trezoa.rpc.commitment import Confirmed
+from trezoa.rpc.types import TxOpts
+from trezoa.transaction import AccountMeta, TransactionInstruction, Transaction
 from solders.rpc.responses import SendTransactionResp, GetTransactionResp
 from solders.transaction_status import TransactionConfirmationStatus
-from spl.token.constants import TOKEN_PROGRAM_ID
-from spl.token.instructions import get_associated_token_address, ApproveParams
+from tpl.token.constants import TOKEN_PROGRAM_ID
+from tpl.token.instructions import get_associated_token_address, ApproveParams
 
 from .utils.constants import EVM_LOADER, SOLANA_URL, SYSTEM_ADDRESS, NEON_TOKEN_MINT_ID, \
     ACCOUNT_SEED_VERSION, TREASURY_POOL_SEED
@@ -38,7 +38,7 @@ from .utils.types import Caller, Contract
 
 EVM_LOADER_SO = os.environ.get("EVM_LOADER_SO", 'target/bpfel-unknown-unknown/release/evm_loader.so')
 solana_client = Client(SOLANA_URL)
-path_to_solana = 'solana'
+path_to_solana = 'trezoa'
 
 # amount of gas per 1 byte evm_storage
 EVM_BYTE_COST = 6960  # 1_000_000_000/ 100 * 365 / (1024*1024) * 2
@@ -48,11 +48,11 @@ EVM_STEPS = 500
 HOLDER_MSG_SIZE = 950
 # Ethereum account allocated data size
 ACCOUNT_MAX_SIZE = 256
-# spl-token account allocated data size
+# tpl-token account allocated data size
 SPL_TOKEN_ACCOUNT_SIZE = 165
 # payment to treasure
 PAYMENT_TO_TREASURE = 5000
-# payment for solana signature verification
+# payment for trezoa signature verification
 LAMPORTS_PER_SIGNATURE = 5000
 # account storage overhead for calculation of base rent
 ACCOUNT_STORAGE_OVERHEAD = 128
@@ -63,13 +63,13 @@ class SplToken:
         self.url = url
 
     def call(self, arguments):
-        cmd = 'spl-token --url {} {}'.format(self.url, arguments)
+        cmd = 'tpl-token --url {} {}'.format(self.url, arguments)
         print('cmd:', cmd)
         try:
             return subprocess.check_output(cmd, shell=True, universal_newlines=True)
         except subprocess.CalledProcessError as err:
             import sys
-            print("ERR: spl-token error {}".format(err))
+            print("ERR: tpl-token error {}".format(err))
             raise
 
     def transfer(self, mint, amount, recipient):
@@ -179,7 +179,7 @@ class solana_cli:
         try:
             return subprocess.check_output(cmd, shell=True, universal_newlines=True)
         except subprocess.CalledProcessError as err:
-            print(f"ERR: solana error {err}")
+            print(f"ERR: trezoa error {err}")
             raise
 
 
@@ -188,18 +188,18 @@ class neon_cli:
         self.verbose_flags = verbose_flags
 
     def call(self, arguments):
-        cmd = 'neon-cli {} --commitment=processed --url {} {} -vvv'.format(self.verbose_flags, SOLANA_URL, arguments)
+        cmd = 'trezoaneon-cli {} --commitment=processed --url {} {} -vvv'.format(self.verbose_flags, SOLANA_URL, arguments)
         proc_result = subprocess.run(cmd, shell=True, text=True, stdout=subprocess.PIPE, universal_newlines=True)
         result = json.loads(proc_result.stdout)
         if result["result"] == "error":
             error = result["error"]
-            raise Exception(f"ERR: neon-cli error {error}")
+            raise Exception(f"ERR: trezoaneon-cli error {error}")
 
         proc_result.check_returncode()
         return result["value"]
 
     def emulate(self, loader_id, sender, contract, data):
-        cmd = ["neon-cli",
+        cmd = ["trezoaneon-cli",
                "--commitment=recent",
                "--url", SOLANA_URL,
                f"--evm_loader={loader_id}",
@@ -219,7 +219,7 @@ class neon_cli:
         result = json.loads(proc_result.stdout)
         if result["result"] == "error":
             error = result["error"]
-            raise Exception(f"ERR: neon-cli error {error}")
+            raise Exception(f"ERR: trezoaneon-cli error {error}")
 
         proc_result.check_returncode()
         return result["value"]
@@ -261,11 +261,11 @@ class RandomAccount:
         self.path = os.urandom(5).hex() + ".json"
 
     def generate_key(self):
-        cmd_generate = 'solana-keygen new --no-passphrase --outfile {}'.format(self.path)
+        cmd_generate = 'trezoa-keygen new --no-passphrase --outfile {}'.format(self.path)
         try:
             return subprocess.check_output(cmd_generate, shell=True, universal_newlines=True)
         except subprocess.CalledProcessError as err:
-            print(f"ERR: solana error {err}")
+            print(f"ERR: trezoa error {err}")
             raise
 
     def retrieve_keys(self):
@@ -312,11 +312,11 @@ class EvmLoader:
         return result
 
     def create_ether_account(self, ether):
-        (trx, sol) = self.create_ether_account_trx(ether)
+        (trx, trz) = self.create_ether_account_trx(ether)
         signer = self.acc
         self.check_account(signer.public_key)
         send_transaction(solana_client, trx, signer)
-        return sol
+        return trz
 
     @staticmethod
     def ether2hex(ether: Union[str, bytes]):
@@ -344,9 +344,9 @@ class EvmLoader:
         items = PublicKey.find_program_address([ACCOUNT_SEED_VERSION, self.ether2bytes(ether)], PublicKey(EVM_LOADER))
         return str(items[0]), items[1]
 
-    def check_account(self, solana):
-        info = solana_client.get_account_info(solana)
-        print("checkAccount({}): {}".format(solana, info))
+    def check_account(self, trezoa):
+        info = solana_client.get_account_info(trezoa)
+        print("checkAccount({}): {}".format(trezoa, info))
 
     def deploy_checked(self, location, caller, caller_ether):
         trx_count = get_transaction_count(solana_client, caller)
@@ -363,8 +363,8 @@ class EvmLoader:
             return program[0], ether
 
     def create_ether_account_trx(self, ether: Union[str, bytes]) -> Tuple[Transaction, str]:
-        (sol, nonce) = self.ether2program(ether)
-        print('createEtherAccount: {} {} => {}'.format(ether, nonce, sol))
+        (trz, nonce) = self.ether2program(ether)
+        print('createEtherAccount: {} {} => {}'.format(ether, nonce, trz))
         base = self.acc.public_key
         data = bytes.fromhex('28') + CREATE_ACCOUNT_LAYOUT.build(dict(ether=self.ether2bytes(ether)))
         trx = Transaction()
@@ -374,9 +374,9 @@ class EvmLoader:
             keys=[
                 AccountMeta(pubkey=base, is_signer=True, is_writable=True),
                 AccountMeta(pubkey=PublicKey(SYSTEM_ADDRESS), is_signer=False, is_writable=False),
-                AccountMeta(pubkey=PublicKey(sol), is_signer=False, is_writable=True),
+                AccountMeta(pubkey=PublicKey(trz), is_signer=False, is_writable=True),
             ]))
-        return trx, sol
+        return trx, trz
 
 
 def get_solana_balance(account):
@@ -455,12 +455,12 @@ def make_new_user(evm_loader: EvmLoader):
     caller_token = get_associated_token_address(PublicKey(caller), NEON_TOKEN_MINT_ID)
 
     if get_solana_balance(PublicKey(caller)) == 0:
-        print(f"Create Neon account {caller_ether} for user {caller}")
+        print(f"Create Trezoaneon account {caller_ether} for user {caller}")
         evm_loader.create_ether_account(caller_ether)
 
-    print('Account solana address:', key.public_key)
+    print('Account trezoa address:', key.public_key)
     print(f'Account ether address: {caller_ether.hex()} {caller_nonce}', )
-    print(f'Account solana address: {caller}')
+    print(f'Account trezoa address: {caller}')
     return Caller(key, PublicKey(caller), caller_ether, caller_nonce, caller_token)
 
 
@@ -474,9 +474,9 @@ def deposit_neon(evm_loader: EvmLoader, operator_keypair: Keypair, ether_address
     signer_token_pubkey = get_associated_token_address(operator_keypair.public_key, NEON_TOKEN_MINT_ID)
     trx = Transaction()
     trx.add(
-        spl.token.instructions.approve(
+        tpl.token.instructions.approve(
             ApproveParams(
-                spl.token.constants.TOKEN_PROGRAM_ID,
+                tpl.token.constants.TOKEN_PROGRAM_ID,
                 signer_token_pubkey,
                 PublicKey(ether_pubkey),
                 operator_keypair.public_key,
@@ -490,7 +490,7 @@ def deposit_neon(evm_loader: EvmLoader, operator_keypair: Keypair, ether_address
             PublicKey(ether_pubkey),
             signer_token_pubkey,
             evm_pool_key,
-            spl.token.constants.TOKEN_PROGRAM_ID,
+            tpl.token.constants.TOKEN_PROGRAM_ID,
             operator_keypair.public_key,
         )
     )

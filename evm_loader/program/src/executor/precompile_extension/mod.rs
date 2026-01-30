@@ -3,10 +3,10 @@ use maybe_async::maybe_async;
 
 use super::ExecutorState;
 
-mod metaplex;
+mod trezoaplex;
 mod neon_token;
 mod query_account;
-mod spl_token;
+mod tpl_token;
 
 impl<'a, B: AccountStorage> ExecutorState<'a, B> {
     #[deprecated]
@@ -51,10 +51,10 @@ impl<'a, B: AccountStorage> ExecutorState<'a, B> {
                 Some(neon_token::neon_token(self, address, input, context, is_static).await)
             }
             Self::SYSTEM_ACCOUNT_SPL_TOKEN => {
-                Some(spl_token::spl_token(self, address, input, context, is_static).await)
+                Some(tpl_token::tpl_token(self, address, input, context, is_static).await)
             }
             Self::SYSTEM_ACCOUNT_METAPLEX => {
-                Some(metaplex::metaplex(self, address, input, context, is_static).await)
+                Some(trezoaplex::trezoaplex(self, address, input, context, is_static).await)
             }
             _ => None,
         }

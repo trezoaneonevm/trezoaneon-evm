@@ -15,7 +15,7 @@ py.test ./ -s -v
 
 Moreover, we can use additional command line keys:
 
-1. --neon-api-uri - neon_core_api url (by default 'http://neon_api:8085/api')
+1. --trezoaneon-api-uri - neon_core_api url (by default 'http://neon_api:8085/api')
 
 Also we can configure some variables from environment variables:
 
@@ -85,7 +85,7 @@ In this case "fixture1" will be called only once before all tests.
 We have a several common fixtures:
 
 1. evm_loader - fixture for evm loader object
-2. operator_keypair - solana Keypair for operator key
+2. operator_keypair - trezoa Keypair for operator key
 3. treasury_pool - created treasury pool
 4. user_account - created user account with ethereum account
 

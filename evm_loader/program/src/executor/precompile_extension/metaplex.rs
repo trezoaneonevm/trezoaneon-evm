@@ -27,7 +27,7 @@ use crate::{
 // "[0x6b, 0xaa, 0x03, 0x30]": "symbol(bytes32)"
 
 #[maybe_async]
-pub async fn metaplex<B: AccountStorage>(
+pub async fn trezoaplex<B: AccountStorage>(
     state: &mut ExecutorState<'_, B>,
     address: &Address,
     input: &[u8],
@@ -35,12 +35,12 @@ pub async fn metaplex<B: AccountStorage>(
     is_static: bool,
 ) -> Result<Vec<u8>> {
     if context.value != 0 {
-        return Err(Error::Custom("Metaplex: value != 0".to_string()));
+        return Err(Error::Custom("Trezoaplex: value != 0".to_string()));
     }
 
     if &context.contract != address {
         return Err(Error::Custom(
-            "Metaplex: callcode or delegatecall is not allowed".to_string(),
+            "Trezoaplex: callcode or delegatecall is not allowed".to_string(),
         ));
     }
 

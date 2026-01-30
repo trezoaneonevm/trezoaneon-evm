@@ -35,7 +35,7 @@ pub fn emulate(
         let associated_token_account = &accounts[associated_token_account_key];
 
         let rent = Rent::get()?;
-        rent.minimum_balance(spl_token::state::Account::LEN)
+        rent.minimum_balance(tpl_token::state::Account::LEN)
             .max(1)
             .saturating_sub(associated_token_account.lamports)
     };
@@ -56,13 +56,13 @@ pub fn emulate(
         }
 
         associated_token_account.lamports += required_lamports;
-        associated_token_account.owner = spl_token::ID;
+        associated_token_account.owner = tpl_token::ID;
         associated_token_account
             .data
-            .resize(spl_token::state::Account::LEN, 0);
+            .resize(tpl_token::state::Account::LEN, 0);
     }
 
-    let initialize_account = spl_token::instruction::initialize_account3(
+    let initialize_account = tpl_token::instruction::initialize_account3(
         spl_token_program_key,
         associated_token_account_key,
         spl_token_mint_key,
@@ -71,5 +71,5 @@ pub fn emulate(
 
     let instruction: &[u8] = &initialize_account.data;
     let meta: Vec<AccountMeta> = initialize_account.accounts;
-    super::spl_token::emulate(instruction, &meta, accounts)
+    super::tpl_token::emulate(instruction, &meta, accounts)
 }

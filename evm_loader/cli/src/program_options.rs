@@ -165,7 +165,7 @@ fn trx_params<'a, 'b>(cmd: &'static str, desc: &'static str) -> App<'a, 'b> {
                 .required(false)
                 .multiple(true)
                 .validator(is_valid_address)
-                .help("List of cached solana account pubkeys"),
+                .help("List of cached trezoa account pubkeys"),
         )
 }
 
@@ -173,7 +173,7 @@ fn trx_params<'a, 'b>(cmd: &'static str, desc: &'static str) -> App<'a, 'b> {
 pub fn parse<'a>() -> ArgMatches<'a> {
     App::new(crate_name!())
         .about(crate_description!())
-        .version(concat!("Neon-cli/v", env!("CARGO_PKG_VERSION"), "-", env!("NEON_REVISION")))
+        .version(concat!("Trezoaneon-cli/v", env!("CARGO_PKG_VERSION"), "-", env!("NEON_REVISION")))
         .setting(AppSettings::SubcommandRequiredElseHelp)
         .arg({
             let arg = Arg::with_name("config_file")
@@ -222,14 +222,14 @@ pub fn parse<'a>() -> ArgMatches<'a> {
                 .long("fee-payer")
                 .takes_value(true)
                 .global(true)
-                .help("Specify fee payer for transactions (use default solana account if not specified)")
+                .help("Specify fee payer for transactions (use default trezoa account if not specified)")
         )
         .arg(
             Arg::with_name("keypair")
                 .long("keypair")
                 .takes_value(true)
                 .global(true)
-                .help("Specify signer for transactions (use default solana account if not specified)")
+                .help("Specify signer for transactions (use default trezoa account if not specified)")
         )
         .arg(
             Arg::with_name("json_rpc_url")
@@ -239,7 +239,7 @@ pub fn parse<'a>() -> ArgMatches<'a> {
                 .takes_value(true)
                 .global(true)
                 .validator(is_url_or_moniker)
-                .help("URL for Solana node"),
+                .help("URL for Trezoa node"),
         )
         .arg(
             Arg::with_name("evm_loader")
@@ -317,7 +317,7 @@ pub fn parse<'a>() -> ArgMatches<'a> {
         )
         .subcommand(
             SubCommand::with_name("cancel-trx")
-                .about("Cancel NEON transaction")
+                .about("Cancel TREZOANEON transaction")
                 .arg(
                     Arg::with_name("storage_account")
                         .index(1)
@@ -329,8 +329,8 @@ pub fn parse<'a>() -> ArgMatches<'a> {
                 )
         )
         .subcommand(
-            SubCommand::with_name("neon-elf-params")
-                .about("Get NEON values stored in elf")
+            SubCommand::with_name("trezoaneon-elf-params")
+                .about("Get TREZOANEON values stored in elf")
                 .arg(
                     Arg::with_name("program_location")
                         .index(1)

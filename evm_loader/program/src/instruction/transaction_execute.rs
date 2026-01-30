@@ -15,7 +15,7 @@ pub struct Accounts<'a> {
     pub treasury: Treasury<'a>,
     pub operator_ether_account: EthereumAccount<'a>,
     pub system_program: program::System<'a>,
-    pub neon_program: program::Neon<'a>,
+    pub neon_program: program::Trezoaneon<'a>,
     pub remaining_accounts: &'a [AccountInfo<'a>],
     pub all_accounts: &'a [AccountInfo<'a>],
 }

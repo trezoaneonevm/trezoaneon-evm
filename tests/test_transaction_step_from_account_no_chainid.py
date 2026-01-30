@@ -1,6 +1,6 @@
 import random
 import string
-import solana
+import trezoa
 
 import pytest
 from eth_utils import to_text
@@ -106,7 +106,7 @@ class TestTransactionStepFromAccountNoChainId:
         signed_tx = make_contract_call_trx(sender_with_tokens, calculator_caller_contract, "callCalculator()", [],
                                            chain_id=None, access_list=access_list)
         write_transaction_to_holder_account(signed_tx, holder_acc, operator_keypair)
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.INVALID_CHAIN_ID):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.INVALID_CHAIN_ID):
             execute_transaction_steps_from_account_no_chain_id(operator_keypair, evm_loader, treasury_pool,
                                                                holder_acc,
                                                                [calculator_contract.solana_address,

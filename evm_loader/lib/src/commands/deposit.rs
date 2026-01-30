@@ -69,14 +69,14 @@ pub async fn execute(
     })
 }
 
-/// Returns instruction to approve transfer of NEON tokens.
+/// Returns instruction to approve transfer of TREZOANEON tokens.
 fn spl_approve_instruction(
     signer: Pubkey,
     source_pubkey: Pubkey,
     delegate_pubkey: Pubkey,
     amount: u64,
 ) -> NeonResult<Instruction> {
-    use spl_token::instruction::TokenInstruction;
+    use tpl_token::instruction::TokenInstruction;
 
     let accounts = vec![
         AccountMeta::new(source_pubkey, false),
@@ -87,13 +87,13 @@ fn spl_approve_instruction(
     let data = TokenInstruction::Approve { amount }.pack();
 
     Ok(Instruction {
-        program_id: spl_token::id(),
+        program_id: tpl_token::id(),
         accounts,
         data,
     })
 }
 
-/// Returns instruction to deposit NEON tokens.
+/// Returns instruction to deposit TREZOANEON tokens.
 fn deposit_instruction(
     evm_loader: Pubkey,
     signer: Pubkey,
@@ -109,7 +109,7 @@ fn deposit_instruction(
             AccountMeta::new(source_pubkey, false),
             AccountMeta::new(destination_pubkey, false),
             AccountMeta::new(ether_account_pubkey, false),
-            AccountMeta::new_readonly(spl_token::id(), false),
+            AccountMeta::new_readonly(tpl_token::id(), false),
             AccountMeta::new(signer, true),
             AccountMeta::new_readonly(system_program::id(), false),
         ],

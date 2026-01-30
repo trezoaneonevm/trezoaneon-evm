@@ -52,7 +52,7 @@ impl<'a> ProgramAccountStorage<'a> {
 
     pub fn apply_state_change(
         &mut self,
-        neon_program: &program::Neon<'a>,
+        neon_program: &program::Trezoaneon<'a>,
         system_program: &program::System<'a>,
         operator: &Operator<'a>,
         actions: Vec<Action>,
@@ -179,7 +179,7 @@ impl<'a> ProgramAccountStorage<'a> {
         let mut evm_self_destruct_actions = Vec::new();
         for action in actions {
             match action {
-                // We always apply ExternalInstruction for Solana accounts
+                // We always apply ExternalInstruction for Trezoa accounts
                 // and NeonTransfer + NeonWithdraw
                 Action::ExternalInstruction { .. }
                 | Action::NeonTransfer { .. }
@@ -283,7 +283,7 @@ impl<'a> ProgramAccountStorage<'a> {
     fn process_accounts_operations(
         &mut self,
         system_program: &program::System<'a>,
-        neon_program: &program::Neon<'a>,
+        neon_program: &program::Trezoaneon<'a>,
         operator: &Operator<'a>,
         accounts_operations: AccountsOperations,
     ) -> Result<AccountsReadiness, ProgramError> {
@@ -293,7 +293,7 @@ impl<'a> ProgramAccountStorage<'a> {
             let solana_account = self.solana_account(&solana_address).ok_or_else(|| {
                 E!(
                     ProgramError::UninitializedAccount;
-                    "Account {} - corresponding Solana account was not provided",
+                    "Account {} - corresponding Trezoa account was not provided",
                     address
                 )
             })?;
@@ -445,7 +445,7 @@ impl<'a> ProgramAccountStorage<'a> {
         let info = self.solana_account(&solana_address).ok_or_else(|| {
             E!(
                 ProgramError::InvalidArgument;
-                "Account {} not found in the list of Solana accounts",
+                "Account {} not found in the list of Trezoa accounts",
                 solana_address
             )
         })?;

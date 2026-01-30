@@ -11,10 +11,10 @@ if [ -z "$EVM_LOADER" ]; then
   exit 1
 fi
 
-echo "Deploying from " $(solana address) " with " $(solana balance)
+echo "Deploying from " $(trezoa address) " with " $(trezoa balance)
 if [ "$SKIP_EVM_DEPLOY" != "YES" ]; then
     echo "Deploying evm_loader at address $EVM_LOADER..."
-    if ! solana program deploy --url $SOLANA_URL \
+    if ! trezoa program deploy --url $SOLANA_URL \
         --upgrade-authority evm_loader-keypair.json \
         --program-id evm_loader-keypair.json evm_loader.so; then
       echo "Failed to deploy evm_loader"
@@ -26,7 +26,7 @@ else
     echo "Skip deploying of evm_loader"
 fi
 
-echo "Deployed finished from " $(solana address) " with " $(solana balance)
-neon-cli --url $SOLANA_URL --evm_loader $EVM_LOADER \
+echo "Deployed finished from " $(trezoa address) " with " $(trezoa balance)
+trezoaneon-cli --url $SOLANA_URL --evm_loader $EVM_LOADER \
   --keypair evm_loader-keypair.json \
   --loglevel warn init-environment --send-trx --keys-dir keys/

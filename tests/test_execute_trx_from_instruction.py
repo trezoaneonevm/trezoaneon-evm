@@ -2,16 +2,16 @@ import random
 import string
 
 import pytest
-import solana
+import trezoa
 import eth_abi
 from eth_account.datastructures import SignedTransaction
 from eth_keys import keys as eth_keys
 from eth_utils import abi, to_text
 from hexbytes import HexBytes
-from solana.keypair import Keypair
-from solana.publickey import PublicKey
-from solana.rpc.commitment import Confirmed
-from spl.token.instructions import get_associated_token_address
+from trezoa.keypair import Keypair
+from trezoa.publickey import PublicKey
+from trezoa.rpc.commitment import Confirmed
+from tpl.token.instructions import get_associated_token_address
 
 from .solana_utils import execute_trx_from_instruction, solana_client, get_neon_balance, neon_cli
 from .utils.assert_messages import InstructionAsserts
@@ -114,7 +114,7 @@ class TestExecuteTrxFromInstruction:
         amount = 1
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, amount, chain_id=1)
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.INVALID_CHAIN_ID):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.INVALID_CHAIN_ID):
             execute_trx_from_instruction(operator_keypair, evm_loader, treasury_pool.account, treasury_pool.buffer,
                                          signed_tx,
                                          [sender_with_tokens.solana_account_address,
@@ -130,7 +130,7 @@ class TestExecuteTrxFromInstruction:
                                      [sender_with_tokens.solana_account_address,
                                       session_user.solana_account_address],
                                      operator_keypair)
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.INVALID_NONCE):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.INVALID_NONCE):
             execute_trx_from_instruction(operator_keypair, evm_loader, treasury_pool.account, treasury_pool.buffer,
                                          signed_tx,
                                          [sender_with_tokens.solana_account_address,
@@ -143,7 +143,7 @@ class TestExecuteTrxFromInstruction:
         signed_tx = make_eth_transaction(sender_with_tokens.eth_address, None, session_user.solana_account,
                                          session_user.solana_account_address, user_balance + 1)
 
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.INSUFFICIENT_FUNDS):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.INSUFFICIENT_FUNDS):
             execute_trx_from_instruction(operator_keypair, evm_loader, treasury_pool.account, treasury_pool.buffer,
                                          signed_tx,
                                          [sender_with_tokens.solana_account_address,
@@ -155,7 +155,7 @@ class TestExecuteTrxFromInstruction:
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, amount, gas=1)
 
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.OUT_OF_GAS):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.OUT_OF_GAS):
             execute_trx_from_instruction(operator_keypair, evm_loader, treasury_pool.account, treasury_pool.buffer,
                                          signed_tx,
                                          [session_user.solana_account_address,
@@ -166,7 +166,7 @@ class TestExecuteTrxFromInstruction:
                                                  sender_with_tokens, evm_loader):
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, 1)
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.ADDRESS_MUST_BE_PRESENT):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.ADDRESS_MUST_BE_PRESENT):
             execute_trx_from_instruction(operator_keypair, evm_loader, treasury_pool.account, treasury_pool.buffer,
                                          signed_tx,
                                          [session_user.solana_account_address],
@@ -176,7 +176,7 @@ class TestExecuteTrxFromInstruction:
                                                     evm_loader, session_user):
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, 1)
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.ADDRESS_MUST_BE_PRESENT):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.ADDRESS_MUST_BE_PRESENT):
             execute_trx_from_instruction(operator_keypair, evm_loader, treasury_pool.account, treasury_pool.buffer,
                                          signed_tx,
                                          [sender_with_tokens.solana_account_address],
@@ -186,7 +186,7 @@ class TestExecuteTrxFromInstruction:
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, 1)
         treasury_buffer = b'\x02\x00\x00\x00'
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.INVALID_TREASURE_ACC):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.INVALID_TREASURE_ACC):
             execute_trx_from_instruction(operator_keypair, evm_loader, Keypair().public_key, treasury_buffer,
                                          signed_tx,
                                          [sender_with_tokens.solana_account_address,
@@ -198,7 +198,7 @@ class TestExecuteTrxFromInstruction:
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, 1)
         treasury_buffer = b'\x03\x00\x00\x00'
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.INVALID_TREASURE_ACC):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.INVALID_TREASURE_ACC):
             execute_trx_from_instruction(operator_keypair, evm_loader, treasury_pool.account, treasury_buffer,
                                          signed_tx,
                                          [sender_with_tokens.solana_account_address,
@@ -209,7 +209,7 @@ class TestExecuteTrxFromInstruction:
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, 1)
         fake_operator = Keypair()
-        with pytest.raises(solana.rpc.core.RPCException, match=InstructionAsserts.ACC_NOT_FOUND):
+        with pytest.raises(trezoa.rpc.core.RPCException, match=InstructionAsserts.ACC_NOT_FOUND):
             execute_trx_from_instruction(fake_operator, evm_loader, treasury_pool.account, treasury_pool.buffer,
                                          signed_tx,
                                          [sender_with_tokens.solana_account_address,
@@ -235,7 +235,7 @@ class TestExecuteTrxFromInstruction:
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, 1)
         fake_sys_program_id = Keypair().public_key
-        with pytest.raises(solana.rpc.core.RPCException,
+        with pytest.raises(trezoa.rpc.core.RPCException,
                            match=str.format(InstructionAsserts.NOT_SYSTEM_PROGRAM, fake_sys_program_id)):
             execute_trx_from_instruction(operator_keypair, evm_loader, treasury_pool.account,
                                          treasury_pool.buffer,
@@ -249,7 +249,7 @@ class TestExecuteTrxFromInstruction:
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, 1)
         fake_neon_program_id = Keypair().public_key
-        with pytest.raises(solana.rpc.core.RPCException,
+        with pytest.raises(trezoa.rpc.core.RPCException,
                            match=str.format(InstructionAsserts.NOT_NEON_PROGRAM, fake_neon_program_id)):
             execute_trx_from_instruction(sender_with_tokens.solana_account, evm_loader, treasury_pool.account,
                                          treasury_pool.buffer,
@@ -270,7 +270,7 @@ class TestExecuteTrxFromInstruction:
 
         signed_tx = make_eth_transaction(session_user.eth_address, None, sender_with_tokens.solana_account,
                                          sender_with_tokens.solana_account_address, 1)
-        with pytest.raises(solana.rpc.core.RPCException,
+        with pytest.raises(trezoa.rpc.core.RPCException,
                            match="Attempt to debit an account but found no record of a prior credit"):
             execute_trx_from_instruction(operator_without_money.solana_account, evm_loader, treasury_pool.account,
                                          treasury_pool.buffer,

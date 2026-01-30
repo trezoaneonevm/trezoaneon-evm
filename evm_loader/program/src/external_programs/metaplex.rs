@@ -7,7 +7,7 @@ use solana_program::instruction::AccountMeta;
 use solana_program::program_option::COption;
 use solana_program::rent::Rent;
 use solana_program::sysvar::Sysvar;
-use spl_token::state::Mint;
+use tpl_token::state::Mint;
 use std::collections::BTreeMap;
 
 use crate::executor::OwnedAccountInfo;
@@ -34,7 +34,7 @@ pub fn emulate(
         MetadataInstruction::CreateMasterEditionV3(args) => {
             create_master_edition_v3(meta, accounts, &args)
         }
-        _ => Err!(ProgramError::InvalidInstructionData; "Unknown Metaplex instruction"),
+        _ => Err!(ProgramError::InvalidInstructionData; "Unknown Trezoaplex instruction"),
     }
 }
 
@@ -148,15 +148,15 @@ fn create_master_edition_v3(
     };
 
     if &metadata.mint != mint_key {
-        return Err!(ProgramError::InvalidArgument; "Metaplex: Invalid token mint");
+        return Err!(ProgramError::InvalidArgument; "Trezoaplex: Invalid token mint");
     }
 
     if mint.decimals != 0 {
-        return Err!(ProgramError::InvalidArgument; "Metaplex: mint decimals != 0");
+        return Err!(ProgramError::InvalidArgument; "Trezoaplex: mint decimals != 0");
     }
 
     if mint.supply != 1 {
-        return Err!(ProgramError::InvalidArgument; "Metaplex: mint supply != 1");
+        return Err!(ProgramError::InvalidArgument; "Trezoaplex: mint supply != 1");
     }
 
     {

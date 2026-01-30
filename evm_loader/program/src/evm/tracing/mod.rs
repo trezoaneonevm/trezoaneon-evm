@@ -61,16 +61,16 @@ pub enum Event {
 pub struct BlockOverrides {
     pub number: Option<u64>,
     #[allow(unused)]
-    pub difficulty: Option<U256>, // NOT SUPPORTED by Neon EVM
+    pub difficulty: Option<U256>, // NOT SUPPORTED by Trezoaneon EVM
     pub time: Option<i64>,
     #[allow(unused)]
-    pub gas_limit: Option<u64>, // NOT SUPPORTED BY Neon EVM
+    pub gas_limit: Option<u64>, // NOT SUPPORTED BY Trezoaneon EVM
     #[allow(unused)]
-    pub coinbase: Option<Address>, // NOT SUPPORTED BY Neon EVM
+    pub coinbase: Option<Address>, // NOT SUPPORTED BY Trezoaneon EVM
     #[allow(unused)]
-    pub random: Option<U256>, // NOT SUPPORTED BY Neon EVM
+    pub random: Option<U256>, // NOT SUPPORTED BY Trezoaneon EVM
     #[allow(unused)]
-    pub base_fee: Option<U256>, // NOT SUPPORTED BY Neon EVM
+    pub base_fee: Option<U256>, // NOT SUPPORTED BY Trezoaneon EVM
 }
 
 /// See <https://github.com/ethereum/go-ethereum/blob/master/internal/ethapi/api.go#L942>

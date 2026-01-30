@@ -53,9 +53,9 @@ unsafe impl std::alloc::GlobalAlloc for SolanaAllocator {
         let ptr = self.alloc(layout);
 
         if !ptr.is_null() {
-            #[cfg(target_os = "solana")]
+            #[cfg(target_os = "trezoa")]
             solana_program::syscalls::sol_memset_(ptr, 0, layout.size() as u64);
-            #[cfg(not(target_os = "solana"))]
+            #[cfg(not(target_os = "trezoa"))]
             std::ptr::write_bytes(ptr, 0, layout.size());
         }
 
@@ -69,9 +69,9 @@ unsafe impl std::alloc::GlobalAlloc for SolanaAllocator {
         if !new_ptr.is_null() {
             let copy_bytes = std::cmp::min(layout.size(), new_size);
 
-            #[cfg(target_os = "solana")]
+            #[cfg(target_os = "trezoa")]
             solana_program::syscalls::sol_memcpy_(new_ptr, ptr, copy_bytes as u64);
-            #[cfg(not(target_os = "solana"))]
+            #[cfg(not(target_os = "trezoa"))]
             std::ptr::copy_nonoverlapping(ptr, new_ptr, copy_bytes);
 
             self.dealloc(ptr, layout);
@@ -82,7 +82,7 @@ unsafe impl std::alloc::GlobalAlloc for SolanaAllocator {
 }
 
 cfg_if::cfg_if! {
-    if #[cfg(target_os = "solana")] {
+    if #[cfg(target_os = "trezoa")] {
         #[global_allocator]
         static mut DEFAULT: SolanaAllocator = SolanaAllocator;
         pub static mut EVM: SolanaAllocator = SolanaAllocator;

@@ -1,4 +1,4 @@
-Utility to emulate method calls of ethereum smart contracts loaded to solana network and show used contracts.
+Utility to emulate method calls of ethereum smart contracts loaded to trezoa network and show used contracts.
 ____
 input:
 ./emulator SOLANA_URL EVM_LOADER CONTRACT_ID CALLER_ID DATA

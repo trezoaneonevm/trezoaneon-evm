@@ -1,6 +1,6 @@
 from dataclasses import dataclass
-from solana.publickey import PublicKey
-from solana.keypair import Keypair
+from trezoa.publickey import PublicKey
+from trezoa.keypair import Keypair
 
 
 @dataclass

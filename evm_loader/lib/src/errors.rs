@@ -15,23 +15,23 @@ use thiserror::Error;
 use crate::commands::init_environment::EnvironmentError;
 use crate::types::tracer_ch_common::ChError;
 
-/// Errors that may be returned by the neon-cli program.
+/// Errors that may be returned by the trezoaneon-cli program.
 #[derive(Debug, Error)]
 pub enum NeonError {
     /// Std IO Error
     #[error("Std I/O error. {0:?}")]
     StdIoError(#[from] std::io::Error),
-    /// Solana Client Error
-    #[error("Solana program error. {0:?}")]
+    /// Trezoa Client Error
+    #[error("Trezoa program error. {0:?}")]
     ProgramError(#[from] SolanaProgramError),
-    /// Solana Client Error
-    #[error("Solana client error. {0:?}")]
+    /// Trezoa Client Error
+    #[error("Trezoa client error. {0:?}")]
     ClientError(#[from] SolanaClientError),
-    /// Solana Signer Error
-    #[error("Solana signer error. {0:?}")]
+    /// Trezoa Signer Error
+    #[error("Trezoa signer error. {0:?}")]
     SignerError(#[from] SolanaSignerError),
-    /// Solana Cli Error
-    #[error("Solana CLI error. {0:?}")]
+    /// Trezoa Cli Error
+    #[error("Trezoa CLI error. {0:?}")]
     CliError(#[from] SolanaCliError),
     /// TPU Sender Error
     #[error("TPU sender error. {0:?}")]

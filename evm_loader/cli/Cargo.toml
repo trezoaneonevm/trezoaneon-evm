@@ -1,5 +1,5 @@
 [package]
-name = "neon-cli"
+name = "trezoaneon-cli"
 version = "1.5.0-dev"
 authors = ["NeonLabs Maintainers <maintainers@neonlabs.org>"]
 edition = "2021"
@@ -8,10 +8,10 @@ edition = "2021"
 [dependencies]
 clap = "2.33.3"
 evm-loader = { path = "../program", default-features = false, features = ["log"] }
-solana-sdk = "=1.16.17"
-solana-client = "=1.16.17"
-solana-clap-utils = "=1.16.17"
-solana-cli-config = "=1.16.17"
+trezoa-sdk = "=1.16.17"
+trezoa-client = "=1.16.17"
+trezoa-clap-utils = "=1.16.17"
+trezoa-cli-config = "=1.16.17"
 hex = "0.4.2"
 serde = "1.0.186"
 serde_json = { version = "1.0.107", features = ["preserve_order"] }
@@ -19,7 +19,7 @@ log = "0.4.17"
 fern = "0.6"
 ethnum = { version = "1.4", default-features = false, features = ["serde"] }
 tokio = { version = "1", features = ["full"] }
-neon-lib = { path = "../lib" }
+trezoaneon-lib = { path = "../lib" }
 build-info = { version = "0.0.31", features = ["serde"] }
 
 [build-dependencies]

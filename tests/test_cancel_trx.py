@@ -1,4 +1,4 @@
-from solana.transaction import Transaction
+from trezoa.transaction import Transaction
 
 from .solana_utils import send_transaction, solana_client, get_transaction_count, \
     send_transaction_step_from_instruction

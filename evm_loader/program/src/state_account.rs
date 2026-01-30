@@ -1,4 +1,4 @@
-#[cfg(target_os = "solana")]
+#[cfg(target_os = "trezoa")]
 use {
     crate::account::program,
     crate::types::{Address, Transaction},
@@ -42,7 +42,7 @@ impl<'a> FinalizedState<'a> {
 }
 
 impl<'a> State<'a> {
-    #[cfg(target_os = "solana")]
+    #[cfg(target_os = "trezoa")]
     pub fn new(
         program_id: &'a Pubkey,
         info: &'a AccountInfo<'a>,
@@ -145,7 +145,7 @@ impl<'a> State<'a> {
         Ok(finalized)
     }
 
-    #[cfg(target_os = "solana")]
+    #[cfg(target_os = "trezoa")]
     fn make_deposit(
         &self,
         system_program: &program::System<'a>,
@@ -196,7 +196,7 @@ impl<'a> State<'a> {
         Ok(accounts)
     }
 
-    #[cfg(target_os = "solana")]
+    #[cfg(target_os = "trezoa")]
     fn write_blocked_accounts(
         &mut self,
         program_id: &Pubkey,

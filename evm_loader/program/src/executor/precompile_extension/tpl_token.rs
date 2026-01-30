@@ -35,7 +35,7 @@ use crate::{
 
 #[allow(clippy::too_many_lines)]
 #[maybe_async]
-pub async fn spl_token<B: AccountStorage>(
+pub async fn tpl_token<B: AccountStorage>(
     state: &mut ExecutorState<'_, B>,
     address: &Address,
     input: &[u8],
@@ -278,7 +278,7 @@ fn create_account<B: AccountStorage>(
     let allocate = system_instruction::allocate(&account.key, space.try_into().unwrap());
     state.queue_external_instruction(allocate, seeds.clone(), 0);
 
-    let assign = system_instruction::assign(&account.key, &spl_token::ID);
+    let assign = system_instruction::assign(&account.key, &tpl_token::ID);
     state.queue_external_instruction(assign, seeds, 0);
 
     Ok(())
@@ -319,10 +319,10 @@ async fn initialize_mint<B: AccountStorage>(
         vec![bump_seed],
     ];
 
-    create_account(state, &account, spl_token::state::Mint::LEN, seeds)?;
+    create_account(state, &account, tpl_token::state::Mint::LEN, seeds)?;
 
-    let initialize_mint = spl_token::instruction::initialize_mint(
-        &spl_token::ID,
+    let initialize_mint = tpl_token::instruction::initialize_mint(
+        &tpl_token::ID,
         &mint_key,
         &mint_authority.unwrap_or(signer_pubkey),
         Some(&freeze_authority.unwrap_or(signer_pubkey)),
@@ -367,10 +367,10 @@ async fn initialize_account<B: AccountStorage>(
         vec![bump_seed],
     ];
 
-    create_account(state, &account, spl_token::state::Account::LEN, seeds)?;
+    create_account(state, &account, tpl_token::state::Account::LEN, seeds)?;
 
-    let initialize_mint = spl_token::instruction::initialize_account2(
-        &spl_token::ID,
+    let initialize_mint = tpl_token::instruction::initialize_account2(
+        &tpl_token::ID,
         &account_key,
         &mint,
         &owner.unwrap_or(signer_pubkey),
@@ -394,8 +394,8 @@ fn close_account<B: AccountStorage>(
         vec![bump_seed],
     ];
 
-    let close_account = spl_token::instruction::close_account(
-        &spl_token::ID,
+    let close_account = tpl_token::instruction::close_account(
+        &tpl_token::ID,
         &account,
         state.backend.operator(),
         &signer_pubkey,
@@ -422,8 +422,8 @@ fn approve<B: AccountStorage>(
         vec![bump_seed],
     ];
 
-    let approve = spl_token::instruction::approve(
-        &spl_token::ID,
+    let approve = tpl_token::instruction::approve(
+        &tpl_token::ID,
         &source,
         &target,
         &signer_pubkey,
@@ -449,7 +449,7 @@ fn revoke<B: AccountStorage>(
         vec![bump_seed],
     ];
 
-    let revoke = spl_token::instruction::revoke(&spl_token::ID, &account, &signer_pubkey, &[])?;
+    let revoke = tpl_token::instruction::revoke(&tpl_token::ID, &account, &signer_pubkey, &[])?;
     state.queue_external_instruction(revoke, seeds, 0);
 
     Ok(vec![])
@@ -471,8 +471,8 @@ fn transfer<B: AccountStorage>(
         vec![bump_seed],
     ];
 
-    let transfer = spl_token::instruction::transfer(
-        &spl_token::ID,
+    let transfer = tpl_token::instruction::transfer(
+        &tpl_token::ID,
         &source,
         &target,
         &signer_pubkey,
@@ -509,8 +509,8 @@ fn transfer_with_seed<B: AccountStorage>(
         vec![signer_seed],
     ];
 
-    let transfer = spl_token::instruction::transfer(
-        &spl_token::ID,
+    let transfer = tpl_token::instruction::transfer(
+        &tpl_token::ID,
         &source,
         &target,
         &signer_pubkey,
@@ -538,8 +538,8 @@ fn mint_to<B: AccountStorage>(
         vec![bump_seed],
     ];
 
-    let mint_to = spl_token::instruction::mint_to(
-        &spl_token::ID,
+    let mint_to = tpl_token::instruction::mint_to(
+        &tpl_token::ID,
         &mint,
         &target,
         &signer_pubkey,
@@ -568,8 +568,8 @@ fn burn<B: AccountStorage>(
     ];
 
     #[rustfmt::skip]
-    let burn = spl_token::instruction::burn(
-        &spl_token::ID,
+    let burn = tpl_token::instruction::burn(
+        &tpl_token::ID,
         &source,
         &mint,
         &signer_pubkey,
@@ -596,8 +596,8 @@ fn freeze<B: AccountStorage>(
         vec![bump_seed],
     ];
 
-    let freeze = spl_token::instruction::freeze_account(
-        &spl_token::ID,
+    let freeze = tpl_token::instruction::freeze_account(
+        &tpl_token::ID,
         &target,
         &mint,
         &signer_pubkey,
@@ -624,8 +624,8 @@ fn thaw<B: AccountStorage>(
     ];
 
     #[rustfmt::skip]
-    let thaw = spl_token::instruction::thaw_account(
-        &spl_token::ID,
+    let thaw = tpl_token::instruction::thaw_account(
+        &tpl_token::ID,
         &target,
         &mint,
         &signer_pubkey,
@@ -681,15 +681,15 @@ async fn get_account<B: AccountStorage>(
     account: Pubkey,
 ) -> Result<Vec<u8>> {
     let account = state.external_account(account).await?;
-    let token = if spl_token::check_id(&account.owner) {
-        spl_token::state::Account::unpack(&account.data)?
+    let token = if tpl_token::check_id(&account.owner) {
+        tpl_token::state::Account::unpack(&account.data)?
     } else if system_program::check_id(&account.owner) {
-        spl_token::state::Account::default()
+        tpl_token::state::Account::default()
     } else {
         return Err(ProgramError::IllegalOwner.into());
     };
 
-    debug_print!("spl_token get_account: {:?}", token);
+    debug_print!("tpl_token get_account: {:?}", token);
 
     let mut result = [0_u8; 7 * 32];
     let (mint, owner, _, amount, delegate, _, delegated_amount, close_authority, state) =
@@ -716,15 +716,15 @@ async fn get_mint<B: AccountStorage>(
     account: Pubkey,
 ) -> Result<Vec<u8>> {
     let account = state.external_account(account).await?;
-    let mint = if spl_token::check_id(&account.owner) {
-        spl_token::state::Mint::unpack(&account.data)?
+    let mint = if tpl_token::check_id(&account.owner) {
+        tpl_token::state::Mint::unpack(&account.data)?
     } else if system_program::check_id(&account.owner) {
-        spl_token::state::Mint::default()
+        tpl_token::state::Mint::default()
     } else {
         return Err(ProgramError::IllegalOwner.into());
     };
 
-    debug_print!("spl_token get_mint: {:?}", mint);
+    debug_print!("tpl_token get_mint: {:?}", mint);
 
     let mut result = [0_u8; 5 * 32];
     let (_, supply, _, decimals, _, is_initialized, freeze_authority, mint_authority) =

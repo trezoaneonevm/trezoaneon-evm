@@ -1,11 +1,11 @@
 from hashlib import sha256
 from random import randrange
 
-from solana.publickey import PublicKey
-from solana.keypair import Keypair
+from trezoa.publickey import PublicKey
+from trezoa.keypair import Keypair
 from ..solana_utils import create_holder_account, get_solana_balance, create_account_with_seed, \
     send_transaction, solana_client
-from solana.transaction import Transaction, TransactionInstruction, AccountMeta
+from trezoa.transaction import Transaction, TransactionInstruction, AccountMeta
 from .constants import EVM_LOADER
 
 

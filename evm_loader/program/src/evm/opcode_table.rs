@@ -732,10 +732,10 @@ impl OpcodeInfo {
 
 macro_rules! opcode_table {
     ($( $opcode:literal, $opname:literal, $op:path;)*) => {
-        #[cfg(target_os = "solana")]
+        #[cfg(target_os = "trezoa")]
         type OpCode<B> = fn(&mut Machine<B>, &mut B) -> Result<Action>;
 
-        #[cfg(target_os = "solana")]
+        #[cfg(target_os = "trezoa")]
         impl<B: Database> Machine<B> {
             const OPCODES: [OpCode<B>; 256] = {
                 let mut opcodes: [OpCode<B>; 256] = [Self::opcode_unknown; 256];
@@ -752,7 +752,7 @@ macro_rules! opcode_table {
             }
         }
 
-        #[cfg(not(target_os = "solana"))]
+        #[cfg(not(target_os = "trezoa"))]
         impl<B: Database> Machine<B> {
             pub async fn execute_opcode(&mut self, backend: &mut B, opcode: u8) -> Result<Action> {
                 match opcode {
@@ -762,7 +762,7 @@ macro_rules! opcode_table {
             }
         }
 
-        #[cfg(not(target_os = "solana"))]
+        #[cfg(not(target_os = "trezoa"))]
         pub const OPNAMES: [&str; 256] = {
             let mut opnames: [&str; 256] = ["<invalid>"; 256];
 
@@ -775,7 +775,7 @@ macro_rules! opcode_table {
 
 macro_rules! eof_opcode_table {
     ($( $opcode:literal, $opname:literal, $op:path;)*) => {
-        #[cfg(target_os = "solana")]
+        #[cfg(target_os = "trezoa")]
         impl<B: Database> Machine<B> {
             const EOF_OPCODES: [OpCode<B>; 256] = {
                 let mut opcodes: [OpCode<B>; 256] = [Self::opcode_unknown; 256];
@@ -799,7 +799,7 @@ macro_rules! eof_opcode_table {
             }
         }
 
-        #[cfg(not(target_os = "solana"))]
+        #[cfg(not(target_os = "trezoa"))]
         impl<B: Database> Machine<B> {
             pub async fn execute_eof_opcode(&mut self, backend: &mut B, opcode: u8) -> Result<Action> {
                 match opcode {
@@ -809,7 +809,7 @@ macro_rules! eof_opcode_table {
             }
         }
 
-        #[cfg(not(target_os = "solana"))]
+        #[cfg(not(target_os = "trezoa"))]
         pub const EOF_OPNAMES: [&str; 256] = {
             let mut opnames: [&str; 256] = ["<invalid>"; 256];
 

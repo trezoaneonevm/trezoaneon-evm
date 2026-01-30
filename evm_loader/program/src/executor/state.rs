@@ -157,8 +157,8 @@ impl<'a, B: AccountStorage> ExecutorState<'a, B> {
                     program_id if solana_program::system_program::check_id(program_id) => {
                         crate::external_programs::system::emulate(data, meta, &mut accounts)?;
                     }
-                    program_id if spl_token::check_id(program_id) => {
-                        crate::external_programs::spl_token::emulate(data, meta, &mut accounts)?;
+                    program_id if tpl_token::check_id(program_id) => {
+                        crate::external_programs::tpl_token::emulate(data, meta, &mut accounts)?;
                     }
                     program_id if spl_associated_token_account::check_id(program_id) => {
                         crate::external_programs::spl_associated_token::emulate(
@@ -168,7 +168,7 @@ impl<'a, B: AccountStorage> ExecutorState<'a, B> {
                         )?;
                     }
                     program_id if mpl_token_metadata::check_id(program_id) => {
-                        crate::external_programs::metaplex::emulate(data, meta, &mut accounts)?;
+                        crate::external_programs::trezoaplex::emulate(data, meta, &mut accounts)?;
                     }
                     _ => {
                         return Err(Error::Custom(format!(

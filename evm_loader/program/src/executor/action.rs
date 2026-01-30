@@ -110,7 +110,7 @@ mod tests {
         let _deserialized: Action = bincode::deserialize(&serialized).unwrap();
     }
 
-    #[cfg(not(target_os = "solana"))]
+    #[cfg(not(target_os = "trezoa"))]
     #[test]
     fn roundtrip_json() {
         let action = Action::EvmSetStorage {

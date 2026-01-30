@@ -13,7 +13,7 @@ use crate::{
     types::Address,
 };
 
-// Neon token method ids:
+// Trezoaneon token method ids:
 //--------------------------------------------------
 // withdraw(bytes32)           => 8e19899e
 //--------------------------------------------------
@@ -68,7 +68,7 @@ async fn withdraw<B: AccountStorage>(
     value: U256,
 ) -> Result<()> {
     if value == 0 {
-        return Err(Error::Custom("Neon Withdraw: value == 0".to_string()));
+        return Err(Error::Custom("Trezoaneon Withdraw: value == 0".to_string()));
     }
 
     let additional_decimals: u32 = (18 - crate::config::token_mint::decimals()).into();
@@ -79,30 +79,30 @@ async fn withdraw<B: AccountStorage>(
 
     if spl_amount > U256::from(u64::MAX) {
         return Err(Error::Custom(
-            "Neon Withdraw: value exceeds u64::max".to_string(),
+            "Trezoaneon Withdraw: value exceeds u64::max".to_string(),
         ));
     }
 
     if remainder != 0 {
         return Err(Error::Custom(std::format!(
-            "Neon Withdraw: value must be divisible by 10^{additional_decimals}"
+            "Trezoaneon Withdraw: value must be divisible by 10^{additional_decimals}"
         )));
     }
 
     let target_token = get_associated_token_address(&target, state.backend.neon_token_mint());
     let account = state.external_account(target_token).await?;
-    if !spl_token::check_id(&account.owner) {
+    if !tpl_token::check_id(&account.owner) {
         use spl_associated_token_account::instruction::create_associated_token_account;
 
         let create_associated = create_associated_token_account(
             state.backend.operator(),
             &target,
             state.backend.neon_token_mint(),
-            &spl_token::ID,
+            &tpl_token::ID,
         );
 
         let rent = Rent::get()?;
-        let fee = rent.minimum_balance(spl_token::state::Account::LEN);
+        let fee = rent.minimum_balance(tpl_token::state::Account::LEN);
         state.queue_external_instruction(create_associated, vec![], fee);
     }
 
@@ -110,8 +110,8 @@ async fn withdraw<B: AccountStorage>(
         Pubkey::find_program_address(&[b"Deposit"], state.backend.program_id());
     let pool = get_associated_token_address(&authority, state.backend.neon_token_mint());
 
-    let transfer = spl_token::instruction::transfer_checked(
-        &spl_token::ID,
+    let transfer = tpl_token::instruction::transfer_checked(
+        &tpl_token::ID,
         &pool,
         state.backend.neon_token_mint(),
         &target_token,

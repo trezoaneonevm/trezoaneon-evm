@@ -1,10 +1,10 @@
 import typing as tp
 
 from eth_keys import keys as eth_keys
-from solana.keypair import Keypair
-from solana.publickey import PublicKey
-import solana.system_program as sp
-from solana.transaction import AccountMeta, TransactionInstruction, Transaction
+from trezoa.keypair import Keypair
+from trezoa.publickey import PublicKey
+import trezoa.system_program as sp
+from trezoa.transaction import AccountMeta, TransactionInstruction, Transaction
 
 from .constants import EVM_LOADER, INCINERATOR_ADDRESS
 
@@ -84,7 +84,7 @@ def make_ExecuteTrxFromInstruction(
     print("Operator: ", operator.public_key)
     print("Treasury: ", treasury_address)
     print("Operator ether: ", operator_ether.hex())
-    print("Operator eth solana: ", evm_loader.ether2program(operator_ether)[0])
+    print("Operator eth trezoa: ", evm_loader.ether2program(operator_ether)[0])
     accounts = [
         AccountMeta(pubkey=operator.public_key, is_signer=True, is_writable=True),
         AccountMeta(pubkey=treasury_address, is_signer=False, is_writable=True),
@@ -122,14 +122,14 @@ def make_ExecuteTrxFromAccountDataIterativeOrContinue(
     print("Operator: ", operator.public_key)
     print("Treasury: ", treasury_address)
     print("Operator ether: ", operator_ether.hex())
-    print("Operator eth solana: ", evm_loader.ether2program(operator_ether)[0])
+    print("Operator eth trezoa: ", evm_loader.ether2program(operator_ether)[0])
     accounts = [
         AccountMeta(pubkey=holder_address, is_signer=False, is_writable=True),
         AccountMeta(pubkey=operator.public_key, is_signer=True, is_writable=True),
         AccountMeta(pubkey=treasury_address, is_signer=False, is_writable=True),
         AccountMeta(pubkey=PublicKey(evm_loader.ether2program(operator_ether)[0]), is_signer=False, is_writable=True),
         AccountMeta(sys_program_id, is_signer=False, is_writable=True),
-        # Neon EVM account
+        # Trezoaneon EVM account
         AccountMeta(neon_evm_program_id, is_signer=False, is_writable=False),
     ]
 
@@ -164,7 +164,7 @@ def make_PartialCallOrContinueFromRawEthereumTX(
         AccountMeta(pubkey=treasury_address, is_signer=False, is_writable=True),
         AccountMeta(pubkey=PublicKey(evm_loader.ether2program(operator_ether)[0]), is_signer=False, is_writable=True),
         AccountMeta(system_program, is_signer=False, is_writable=True),
-        # Neon EVM account
+        # Trezoaneon EVM account
         AccountMeta(evm_loader_public_key, is_signer=False, is_writable=False),
     ]
     for acc in additional_accounts:

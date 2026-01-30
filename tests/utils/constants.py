@@ -1,5 +1,5 @@
 import os
-from solana.publickey import PublicKey
+from trezoa.publickey import PublicKey
 from construct import Bytes, Int8ul, Struct as cStruct
 
 

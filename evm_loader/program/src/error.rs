@@ -17,7 +17,7 @@ pub enum Error {
     #[error("Error: {0}")]
     Custom(String),
 
-    #[error("Solana Program Error: {0}")]
+    #[error("Trezoa Program Error: {0}")]
     ProgramError(#[from] ProgramError),
 
     #[error("RLP error: {0}")]
@@ -264,7 +264,7 @@ impl From<&'static str> for Error {
 /// Macro to log a `ProgramError` in the current transaction log
 /// with the source file position like: file.rc:42
 /// and additional info if needed
-/// See `https://github.com/neonlabsorg/neon-evm/issues/159`
+/// See `https://github.com/neonlabsorg/trezoaneon-evm/issues/159`
 ///
 /// # Examples
 ///
@@ -274,10 +274,10 @@ impl From<&'static str> for Error {
 ///
 macro_rules! Err {
     ( $n:expr; $($args:expr),* ) => ({
-        #[cfg(target_os = "solana")]
+        #[cfg(target_os = "trezoa")]
         solana_program::msg!("{}:{} : {}", file!(), line!(), &format!($($args),*));
 
-        #[cfg(all(not(target_os = "solana"), feature = "log"))]
+        #[cfg(all(not(target_os = "trezoa"), feature = "log"))]
         log::error!("{}", &format!($($args),*));
 
         Err($n)
@@ -287,7 +287,7 @@ macro_rules! Err {
 /// Macro to log a `ProgramError` in the current transaction log.
 /// with the source file position like: file.rc:777
 /// and additional info if needed
-/// See `https://github.com/neonlabsorg/neon-evm/issues/159`
+/// See `https://github.com/neonlabsorg/trezoaneon-evm/issues/159`
 ///
 /// # Examples
 ///
@@ -297,10 +297,10 @@ macro_rules! Err {
 ///
 macro_rules! E {
     ( $n:expr; $($args:expr),* ) => ({
-        #[cfg(target_os = "solana")]
+        #[cfg(target_os = "trezoa")]
         solana_program::msg!("{}:{} : {}", file!(), line!(), &format!($($args),*));
 
-        #[cfg(all(not(target_os = "solana"), feature = "log"))]
+        #[cfg(all(not(target_os = "trezoa"), feature = "log"))]
         log::error!("{}", &format!($($args),*));
 
         $n

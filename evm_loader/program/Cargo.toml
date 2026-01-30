@@ -3,7 +3,7 @@
 [package]
 name = "evm-loader"
 version = "1.5.0-dev"
-description = "Neon EVM loader"
+description = "Trezoaneon EVM loader"
 authors = ["NeonLabs Maintainers <maintainers@neonlabs.org>"]
 edition = "2021"
 include = ["config/*.toml"]
@@ -37,9 +37,9 @@ default = ["custom-heap"]
 [dependencies]
 linked_list_allocator = { version = "0.10", default-features = false }
 evm-loader-macro = { path = "../program-macro" }
-solana-program = { version = "=1.16.17", default-features = false }
-spl-token = { version = "~3.5", default-features = false, features = ["no-entrypoint"] }
-spl-associated-token-account = { version = "~1.1", default-features = false, features = ["no-entrypoint"] }
+trezoa-program = { version = "=1.16.17", default-features = false }
+tpl-token = { version = "~3.5", default-features = false, features = ["no-entrypoint"] }
+tpl-associated-token-account = { version = "~1.1", default-features = false, features = ["no-entrypoint"] }
 mpl-token-metadata = { version = "1.13.2", default-features = false, features = ["no-entrypoint"] }
 thiserror = "1.0"
 arrayref = "0.3.6"
@@ -59,7 +59,7 @@ log = { version = "0.4", default-features = false, optional = true }
 maybe-async = "0.2.7"
 async-trait = { version = "0.1.73", optional = true }
 
-[target.'cfg(target_os = "solana")'.dependencies.maybe-async]
+[target.'cfg(target_os = "trezoa")'.dependencies.maybe-async]
 version = "0.2.7"
 features = ["is_sync"]
 

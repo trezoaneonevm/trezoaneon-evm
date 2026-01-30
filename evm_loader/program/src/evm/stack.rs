@@ -45,7 +45,7 @@ impl Stack {
         unsafe { self.top.offset_from(self.begin) as usize / ELEMENT_SIZE }
     }
 
-    #[cfg(not(target_os = "solana"))]
+    #[cfg(not(target_os = "trezoa"))]
     pub fn to_vec(&self) -> Vec<[u8; 32]> {
         let slice = unsafe {
             let start = self.begin.cast::<[u8; 32]>();

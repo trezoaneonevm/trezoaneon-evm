@@ -12,7 +12,7 @@ use solana_program::log::sol_log_data;
 pub use buffer::Buffer;
 
 use self::{database::Database, memory::Memory, stack::Stack};
-#[cfg(not(target_os = "solana"))]
+#[cfg(not(target_os = "trezoa"))]
 use crate::evm::tracing::TracerTypeOpt;
 use crate::{
     error::{build_revert_message, Error, Result},
@@ -29,20 +29,20 @@ mod opcode;
 mod opcode_table;
 mod precompile;
 mod stack;
-#[cfg(not(target_os = "solana"))]
+#[cfg(not(target_os = "trezoa"))]
 pub mod tracing;
 mod utils;
 mod validate;
 
 macro_rules! tracing_event {
     ($self:ident, $x:expr) => {
-        #[cfg(not(target_os = "solana"))]
+        #[cfg(not(target_os = "trezoa"))]
         if let Some(tracer) = &$self.tracer {
             tracer.borrow_mut().event($x);
         }
     };
     ($self:ident, $condition:expr, $x:expr) => {
-        #[cfg(not(target_os = "solana"))]
+        #[cfg(not(target_os = "trezoa"))]
         if let Some(tracer) = &$self.tracer {
             if $condition {
                 tracer.borrow_mut().event($x);
@@ -53,7 +53,7 @@ macro_rules! tracing_event {
 
 macro_rules! trace_end_step {
     ($self:ident, $return_data:expr) => {
-        #[cfg(not(target_os = "solana"))]
+        #[cfg(not(target_os = "trezoa"))]
         if let Some(tracer) = &$self.tracer {
             tracer
                 .borrow_mut()
@@ -64,7 +64,7 @@ macro_rules! trace_end_step {
         }
     };
     ($self:ident, $condition:expr; $return_data_getter:expr) => {
-        #[cfg(not(target_os = "solana"))]
+        #[cfg(not(target_os = "trezoa"))]
         if $condition {
             trace_end_step!($self, $return_data_getter)
         }
@@ -160,7 +160,7 @@ pub struct Machine<B: Database> {
     #[serde(skip)]
     phantom: PhantomData<*const B>,
 
-    #[cfg(not(target_os = "solana"))]
+    #[cfg(not(target_os = "trezoa"))]
     #[serde(skip)]
     tracer: TracerTypeOpt,
 }
@@ -174,7 +174,7 @@ impl<B: Database> Machine<B> {
         cursor.position().try_into().map_err(Error::from)
     }
 
-    #[cfg(target_os = "solana")]
+    #[cfg(target_os = "trezoa")]
     pub fn deserialize_from(buffer: &[u8], backend: &B) -> Result<Self> {
         fn reinit_buffer<B: Database>(buffer: &mut Buffer, backend: &B) {
             if let Some((key, range)) = buffer.uninit_data() {
@@ -214,7 +214,7 @@ impl<B: Database> Machine<B> {
         trx: &mut Transaction,
         origin: Address,
         backend: &mut B,
-        #[cfg(not(target_os = "solana"))] tracer: TracerTypeOpt,
+        #[cfg(not(target_os = "trezoa"))] tracer: TracerTypeOpt,
     ) -> Result<Self> {
         let origin_nonce = backend.nonce(&origin).await?;
 
@@ -249,7 +249,7 @@ impl<B: Database> Machine<B> {
                 trx,
                 origin,
                 backend,
-                #[cfg(not(target_os = "solana"))]
+                #[cfg(not(target_os = "trezoa"))]
                 tracer,
             )
             .await
@@ -258,7 +258,7 @@ impl<B: Database> Machine<B> {
                 trx,
                 origin,
                 backend,
-                #[cfg(not(target_os = "solana"))]
+                #[cfg(not(target_os = "trezoa"))]
                 tracer,
             )
             .await
@@ -270,7 +270,7 @@ impl<B: Database> Machine<B> {
         trx: &mut Transaction,
         origin: Address,
         backend: &mut B,
-        #[cfg(not(target_os = "solana"))] tracer: TracerTypeOpt,
+        #[cfg(not(target_os = "trezoa"))] tracer: TracerTypeOpt,
     ) -> Result<Self> {
         assert!(trx.target().is_some());
 
@@ -318,7 +318,7 @@ impl<B: Database> Machine<B> {
             reason: Reason::Call,
             parent: None,
             phantom: PhantomData,
-            #[cfg(not(target_os = "solana"))]
+            #[cfg(not(target_os = "trezoa"))]
             tracer,
         })
     }
@@ -328,7 +328,7 @@ impl<B: Database> Machine<B> {
         trx: &mut Transaction,
         origin: Address,
         backend: &mut B,
-        #[cfg(not(target_os = "solana"))] tracer: TracerTypeOpt,
+        #[cfg(not(target_os = "trezoa"))] tracer: TracerTypeOpt,
     ) -> Result<Self> {
         assert!(trx.target().is_none());
 
@@ -383,7 +383,7 @@ impl<B: Database> Machine<B> {
             call_data: Buffer::empty(),
             parent: None,
             phantom: PhantomData,
-            #[cfg(not(target_os = "solana"))]
+            #[cfg(not(target_os = "trezoa"))]
             tracer,
         })
     }
@@ -528,7 +528,7 @@ impl<B: Database> Machine<B> {
             reason,
             parent: None,
             phantom: PhantomData,
-            #[cfg(not(target_os = "solana"))]
+            #[cfg(not(target_os = "trezoa"))]
             tracer: self.tracer.clone(),
         };
 

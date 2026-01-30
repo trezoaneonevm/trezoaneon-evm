@@ -220,7 +220,7 @@ async fn execute<'a>(
             .await
             .map(|result| json!(result))
         }
-        ("neon-elf-params", Some(params)) => {
+        ("trezoaneon-elf-params", Some(params)) => {
             let program_location = params.value_of("program_location");
             get_neon_elf::execute(config, context, program_location)
                 .await

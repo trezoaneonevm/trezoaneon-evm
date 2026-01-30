@@ -79,16 +79,16 @@ pub fn process<'a>(
         return Err!(ProgramError::InvalidArgument; "Account {} - invalid main treasure account", accounts.main_treasury.key);
     }
 
-    if *accounts.mint.key != spl_token::native_mint::id() {
-        return Err!(ProgramError::InvalidArgument; "Account {} - not wrapped SOL mint", accounts.mint.key);
+    if *accounts.mint.key != tpl_token::native_mint::id() {
+        return Err!(ProgramError::InvalidArgument; "Account {} - not wrapped TRZ mint", accounts.mint.key);
     }
 
     if *accounts.system_program.key != system_program::id() {
         return Err!(ProgramError::InvalidArgument; "Account {} - not system program", accounts.system_program.key);
     }
 
-    if *accounts.token_program.key != spl_token::id() {
-        return Err!(ProgramError::InvalidArgument; "Account {} - not spl-token program", accounts.token_program.key);
+    if *accounts.token_program.key != tpl_token::id() {
+        return Err!(ProgramError::InvalidArgument; "Account {} - not tpl-token program", accounts.token_program.key);
     }
 
     let expected_upgrade_auth_key =
@@ -101,11 +101,11 @@ pub fn process<'a>(
     }
 
     accounts.system_program.create_pda_account(
-        &spl_token::id(),
+        &tpl_token::id(),
         &accounts.payer,
         accounts.main_treasury,
         &[TREASURY_POOL_SEED.as_bytes(), &[bump_seed]],
-        spl_token::state::Account::LEN,
+        tpl_token::state::Account::LEN,
     )?;
 
     accounts.token_program.create_account(

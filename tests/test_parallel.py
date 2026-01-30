@@ -2,9 +2,9 @@ from typing import Any
 from unittest import TestCase
 
 from _pytest.fixtures import fixture
-from solana.keypair import Keypair
-from solana.publickey import PublicKey
-from solana.rpc.core import RPCException
+from trezoa.keypair import Keypair
+from trezoa.publickey import PublicKey
+from trezoa.rpc.core import RPCException
 
 from .solana_utils import EvmLoader, solana_client, get_account_data, make_new_user, deposit_neon, \
     cancel_transaction, send_transaction_step_from_account, execute_trx_from_instruction
@@ -163,4 +163,4 @@ class ParallelTransactionsTest(TestCase):
             if f'Blocked nonexistent account {solana_address} was created/initialized outside' in log:
                 return
 
-        assert False, "Search string not found in Solana logs"
+        assert False, "Search string not found in Trezoa logs"

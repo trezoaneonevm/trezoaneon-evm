@@ -13,7 +13,7 @@ use solana_sdk::{
     system_program,
     transaction::Transaction,
 };
-use spl_token::instruction::sync_native;
+use tpl_token::instruction::sync_native;
 
 #[derive(Debug, Serialize, Deserialize)]
 pub struct CollectTreasuryReturn {
@@ -90,7 +90,7 @@ pub async fn execute(config: &Config, context: &Context<'_>) -> NeonResult<Colle
         }
     }
     let mut message = Message::new(
-        &[sync_native(&spl_token::id(), &main_balance_address)?],
+        &[sync_native(&tpl_token::id(), &main_balance_address)?],
         Some(&signer.pubkey()),
     );
     let blockhash = context.rpc_client.get_latest_blockhash().await?;

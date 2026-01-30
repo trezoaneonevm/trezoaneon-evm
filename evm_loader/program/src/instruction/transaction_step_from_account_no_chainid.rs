@@ -22,7 +22,7 @@ pub fn process<'a>(
         treasury: Treasury::from_account(program_id, treasury_index, &accounts[2])?,
         operator_ether_account: EthereumAccount::from_account(program_id, &accounts[3])?,
         system_program: program::System::from_account(&accounts[4])?,
-        neon_program: program::Neon::from_account(program_id, &accounts[5])?,
+        neon_program: program::Trezoaneon::from_account(program_id, &accounts[5])?,
         remaining_accounts: &accounts[6..],
         all_accounts: accounts,
     };

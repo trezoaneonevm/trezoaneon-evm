@@ -672,7 +672,7 @@ impl<B: Database> Machine<B> {
     }
 
     /// hash of the specific block, only valid for the 256 most recent blocks, excluding the current one
-    /// Solana limits to 150 most recent blocks
+    /// Trezoa limits to 150 most recent blocks
     #[maybe_async]
     pub async fn opcode_blockhash(&mut self, backend: &mut B) -> Result<Action> {
         let block_hash = {

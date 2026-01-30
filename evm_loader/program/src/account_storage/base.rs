@@ -97,7 +97,7 @@ impl<'a> ProgramAccountStorage<'a> {
         }
 
         panic!(
-            "Storage account {} {} (solana address {}) must be present in the transaction",
+            "Storage account {} {} (trezoa address {}) must be present in the transaction",
             address,
             index,
             storage_address.pubkey()
@@ -125,7 +125,7 @@ impl<'a> ProgramAccountStorage<'a> {
             return None;
         }
 
-        panic!("Ethereum account {address} (solana address {solana_address}) must be present in the transaction");
+        panic!("Ethereum account {address} (trezoa address {solana_address}) must be present in the transaction");
     }
 
     pub fn ethereum_account_mut(&mut self, address: &Address) -> &mut EthereumAccount<'a> {

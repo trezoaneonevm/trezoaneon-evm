@@ -2,8 +2,8 @@ from typing import Union
 
 from base58 import b58encode
 from sha3 import keccak_256
-from solana.keypair import Keypair
-from solana.publickey import PublicKey
+from trezoa.keypair import Keypair
+from trezoa.publickey import PublicKey
 from web3.auto import w3
 
 from .constants import ACCOUNT_SEED_VERSION
@@ -20,7 +20,7 @@ def create_contract_address(user: Caller, evm_loader: EvmLoader) -> Contract:
     seed = b58encode(ACCOUNT_SEED_VERSION + contract_eth_address).decode('utf8')
     print(f"Contract addresses: "
           f"  eth {contract_eth_address.hex()}, "
-          f"  solana {contract_solana_address}"
+          f"  trezoa {contract_solana_address}"
           f"  nonce {contract_nonce}"
           f"  user nonce {user_nonce}"
           f"  seed {seed}")

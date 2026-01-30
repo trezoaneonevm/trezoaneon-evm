@@ -12,22 +12,22 @@ use solana_program::{
 use std::convert::From;
 use std::ops::Deref;
 
-pub struct Neon<'a>(&'a AccountInfo<'a>);
+pub struct Trezoaneon<'a>(&'a AccountInfo<'a>);
 
-impl<'a> Neon<'a> {
+impl<'a> Trezoaneon<'a> {
     pub fn from_account(
         program_id: &Pubkey,
         info: &'a AccountInfo<'a>,
     ) -> Result<Self, ProgramError> {
         if program_id != info.key {
-            return Err!(ProgramError::InvalidArgument; "Account {} - is not Neon program", info.key);
+            return Err!(ProgramError::InvalidArgument; "Account {} - is not Trezoaneon program", info.key);
         }
 
         Ok(Self(info))
     }
 }
 
-impl<'a> Deref for Neon<'a> {
+impl<'a> Deref for Trezoaneon<'a> {
     type Target = AccountInfo<'a>;
 
     fn deref(&self) -> &Self::Target {
@@ -202,7 +202,7 @@ pub struct Token<'a>(&'a AccountInfo<'a>);
 
 impl<'a> Token<'a> {
     pub fn from_account(info: &'a AccountInfo<'a>) -> Result<Self, ProgramError> {
-        if !spl_token::check_id(info.key) {
+        if !tpl_token::check_id(info.key) {
             return Err!(ProgramError::InvalidArgument; "Account {} - is not token program", info.key);
         }
 
@@ -216,7 +216,7 @@ impl<'a> Token<'a> {
         owner: &AccountInfo<'a>,
     ) -> Result<(), ProgramError> {
         invoke(
-            &spl_token::instruction::initialize_account3(
+            &tpl_token::instruction::initialize_account3(
                 self.0.key,
                 account.key,
                 mint.key,

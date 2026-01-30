@@ -46,7 +46,7 @@ def cli():
 @cli.command(name="build_docker_image")
 @click.option('--github_sha')
 def build_docker_image(github_sha):
-    solana_image = f'solanalabs/solana:{SOLANA_NODE_VERSION}'
+    solana_image = f'solanalabs/trezoa:{SOLANA_NODE_VERSION}'
     docker_client.pull(solana_image)
     buildargs = {"REVISION": github_sha,
                  "SOLANA_IMAGE": solana_image,
@@ -103,7 +103,7 @@ def run_subprocess(command):
 def run_tests(github_sha):
     image_name = f"{IMAGE_NAME}:{github_sha}"
     os.environ["EVM_LOADER_IMAGE"] = image_name
-    project_name = f"neon-evm-{github_sha}"
+    project_name = f"trezoaneon-evm-{github_sha}"
     stop_containers(project_name)
 
     run_subprocess(f"docker-compose -p {project_name} -f ./ci/docker-compose-ci.yml up -d")
@@ -128,7 +128,7 @@ def run_tests(github_sha):
 
     exec_status = docker_client.exec_inspect(exec_id['Id'])["ExitCode"]
 
-    run_subprocess(f"docker-compose -p {project_name} -f ./ci/docker-compose-ci.yml logs dk-neon-api")
+    run_subprocess(f"docker-compose -p {project_name} -f ./ci/docker-compose-ci.yml logs dk-trezoaneon-api")
 
     stop_containers(project_name)
 

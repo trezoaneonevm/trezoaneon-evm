@@ -59,7 +59,7 @@ pub fn read_elf_parameters(_config: &Config, program_data: &[u8]) -> GetNeonElfR
     .unwrap();
     dynsyms.iter().for_each(|sym| {
         let name = String::from(&elf.dynstrtab[sym.st_name]);
-        if name.starts_with("NEON") {
+        if name.starts_with("TREZOANEON") {
             let end = program_data.len();
             let from: usize = usize::try_from(sym.st_value)
                 .unwrap_or_else(|_| panic!("Unable to cast usize from u64:{:?}", sym.st_value));

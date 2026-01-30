@@ -331,13 +331,13 @@ impl<'a> EmulatorAccountStorage<'a> {
                     target,
                     value,
                 } => {
-                    info!("neon transfer {value} from {source} to {target}");
+                    info!("trezoaneon transfer {value} from {source} to {target}");
 
                     self.add_ethereum_account(source, true).await;
                     self.add_ethereum_account(target, true).await;
                 }
                 Action::NeonWithdraw { source, value } => {
-                    info!("neon withdraw {value} from {source}");
+                    info!("trezoaneon withdraw {value} from {source}");
 
                     self.add_ethereum_account(source, true).await;
                 }
@@ -517,7 +517,7 @@ impl<'a> AccountStorage for EmulatorAccountStorage<'a> {
             let slot_hashes_data = slot_hashes_account.data.as_slice();
             find_slot_hash(slot, slot_hashes_data)
         } else {
-            panic!("Error querying account {} from Solana", slot_hashes::ID)
+            panic!("Error querying account {} from Trezoa", slot_hashes::ID)
         }
     }
 
@@ -642,7 +642,7 @@ impl<'a> AccountStorage for EmulatorAccountStorage<'a> {
             let rpc_response = self
                 .get_account(storage_address.pubkey())
                 .await
-                .expect("Error querying account from Solana");
+                .expect("Error querying account from Trezoa");
 
             if let Some(mut account) = rpc_response {
                 if solana_sdk::system_program::check_id(&account.owner) {

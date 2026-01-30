@@ -89,7 +89,7 @@ pub fn load_api_config_from_enviroment() -> APIOptions {
         .map(|v| v.to_lowercase())
         .expect("commitment variable must be set");
 
-    let json_rpc_url = env::var("SOLANA_URL").expect("solana url variable must be set");
+    let json_rpc_url = env::var("SOLANA_URL").expect("trezoa url variable must be set");
 
     let evm_loader = env::var("EVM_LOADER").expect("evm loader variable must be set");
 
@@ -118,7 +118,7 @@ fn load_db_config_from_enviroment() -> ChDbConfig {
                 .map(std::borrow::ToOwned::to_owned)
                 .collect::<Vec<String>>()
         })
-        .expect("neon clickhouse db urls valiable must be set");
+        .expect("trezoaneon clickhouse db urls valiable must be set");
 
     let clickhouse_user = env::var("NEON_DB_CLICKHOUSE_USER")
         .map(Some)
