@@ -3,7 +3,7 @@
 pragma solidity >= 0.7.0;
 pragma abicoder v2;
 
-interface SPLToken {
+interface TPLToken {
 
     enum AccountState {
         Uninitialized,
@@ -33,12 +33,12 @@ interface SPLToken {
 
     function isSystemAccount(bytes32 account) external view returns(bool);
 
-    // Return spl_token account data. This function checks the account is owned by correct spl_token.
-    // Return default not initialized spl_token account data if corresponded Solana account doesn't exist.
+    // Return tpl_token account data. This function checks the account is owned by correct tpl_token.
+    // Return default not initialized tpl_token account data if corresponded Trezoa account doesn't exist.
     function getAccount(bytes32 account) external view returns(Account memory);
 
-    // Return spl_token mint data. This function checks the mint is owned by correct spl_token.
-    // Return default not initialized spl_token mint data if corresponded Solana account doesn't exist.
+    // Return tpl_token mint data. This function checks the mint is owned by correct tpl_token.
+    // Return default not initialized tpl_token mint data if corresponded Trezoa account doesn't exist.
     function getMint(bytes32 account) external view returns(Mint memory);
 
     function initializeMint(bytes32 salt, uint8 decimals) external returns(bytes32);
@@ -57,7 +57,7 @@ interface SPLToken {
 
     function transfer(bytes32 source, bytes32 target, uint64 amount) external;
 
-    // transfer funds from spl-token accounts owned by Solana user.
+    // transfer funds from tpl-token accounts owned by Trezoa user.
     // This method uses PDA[ACCOUNT_SEED_VERSION, b"AUTH", msg.sender, seed] to authorize transfer
     function transferWithSeed(bytes32 seed, bytes32 source, bytes32 target, uint64 amount) external;
 

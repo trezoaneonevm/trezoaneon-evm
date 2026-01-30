@@ -3,11 +3,11 @@
 pragma solidity >= 0.7.0;
 pragma abicoder v2;
 
-import './SPLToken.sol';
-import './Metaplex.sol';
+import './TPLToken.trz';
+import './Trezoaplex.trz';
 
-SPLToken constant _splToken = SPLToken(0xFf00000000000000000000000000000000000004);
-Metaplex constant _metaplex = Metaplex(0xff00000000000000000000000000000000000005);
+TPLToken constant _splToken = TPLToken(0xFf00000000000000000000000000000000000004);
+Trezoaplex constant _metaplex = Trezoaplex(0xff00000000000000000000000000000000000005);
 
 contract ERC20ForSpl {
 
