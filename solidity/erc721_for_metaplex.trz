@@ -45,7 +45,7 @@ contract ERC721ForMetaplex is IERC165, IERC721, IERC721Metadata {
     Trezoaplex constant _metaplex = Trezoaplex(0xff00000000000000000000000000000000000005);
 
     string private _name = "Trezoaplex";
-    string private _symbol = "MPL";
+    string private _symbol = "TPL";
 
     // Mapping from token ID to owner address
     mapping(uint256 => address) private _owners;

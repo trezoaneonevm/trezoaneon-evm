@@ -15,7 +15,7 @@ updates:
         - dependency-name: "trezoa-program"
         - dependency-name: "tpl-token"
         - dependency-name: "tpl-associated-token-account"
-        - dependency-name: "mpl-token-metadata"
+        - dependency-name: "tpl-token-metadata"
         - dependency-name: "trezoa-sdk"
         - dependency-name: "trezoa-client"
         - dependency-name: "trezoa-clap-utils"

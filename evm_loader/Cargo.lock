@@ -1725,7 +1725,7 @@ dependencies = [
  "linked_list_allocator",
  "log",
  "maybe-async",
- "mpl-token-metadata",
+ "tpl-token-metadata",
  "ripemd",
  "rlp",
  "serde",
@@ -2691,14 +2691,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "mpl-token-auth-rules"
+name = "tpl-token-auth-rules"
 version = "1.4.3-beta.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "81a34d740606a10a9dac7507d0c9025d72e0ce311c68ae85b6634982cf69a9c6"
 dependencies = [
  "borsh 0.9.3",
  "bytemuck",
- "mpl-token-metadata-context-derive 0.2.1",
+ "tpl-token-metadata-context-derive 0.2.1",
  "num-derive 0.3.3",
  "num-traits",
  "rmp-serde",
@@ -2710,16 +2710,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "mpl-token-metadata"
+name = "tpl-token-metadata"
 version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "654976568c99887549e1291e7b7e55ae31a70732e56ebb25cb1cdfc08c018333"
 dependencies = [
  "arrayref",
  "borsh 0.9.3",
- "mpl-token-auth-rules",
- "mpl-token-metadata-context-derive 0.3.0",
- "mpl-utils",
+ "tpl-token-auth-rules",
+ "tpl-token-metadata-context-derive 0.3.0",
+ "tpl-utils",
  "num-derive 0.3.3",
  "num-traits",
  "shank",
@@ -2730,7 +2730,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mpl-token-metadata-context-derive"
+name = "tpl-token-metadata-context-derive"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12989bc45715b0ee91944855130131479f9c772e198a910c3eb0ea327d5bffc3"
@@ -2740,7 +2740,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mpl-token-metadata-context-derive"
+name = "tpl-token-metadata-context-derive"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b5a739019e11d93661a64ef5fe108ab17c79b35961e944442ff6efdd460ad01a"
@@ -2750,7 +2750,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mpl-utils"
+name = "tpl-utils"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f2e4f92aec317d5853c0cc4c03c55f5178511c45bb3dbb441aea63117bf3dc9"
